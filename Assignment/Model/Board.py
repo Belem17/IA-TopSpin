@@ -5,7 +5,7 @@ class Board:
     def __init__(self):
         self.width=450
         self.height=249
-        self.image=pygame.image.load('IA-TopSpin/Assignment/Assets/Board.png')
+        self.image=pygame.image.load('Assignment/Assets/Board.png')
         self.position= Position(95,116)
     
     def display(self,screen):

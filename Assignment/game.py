@@ -1,6 +1,6 @@
 import pygame
 from Model.Board import Board
-
+from Model.Button import Button
 
 
 class Game:
@@ -12,7 +12,7 @@ class Game:
         self.screen=pygame.display.set_mode((self.width,self.height),pygame.RESIZABLE)
         self.clock=pygame.time.Clock()
         self.board=Board()
-
+        self.leftarrow=Button('Assignment/Assets/left_arrow.png',27,27)
     def run(self):
         while True:
             self.width,self.height=self.screen.get_size()
@@ -22,12 +22,19 @@ class Game:
 
             x = (self.width- self.board.width) // 2
             y = (self.height - self.board.height) // 2
+            arrow_x = x - self.leftarrow.width +120
+            arrow_y = y + (self.board.height - self.leftarrow.height) // 2 + 25
             if(x != self.board.position.x or y != self.board.position.y):
                 self.board.position.x = x
                 self.board.position.y = y
+                self.leftarrow.position.x=arrow_x
+                self.leftarrow.position.y=arrow_y
                 self.screen.fill((0,0,0))
                 self.board.display(self.screen)
-            
+                self.leftarrow.display(self.screen)
+
+               
+            self.leftarrow.process()
 
             pygame.display.update()
             self.clock.tick(60)

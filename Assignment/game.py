@@ -12,7 +12,7 @@ class Game:
         self.screen=pygame.display.set_mode((self.width,self.height),pygame.RESIZABLE)
         self.clock=pygame.time.Clock()
         self.board=Board()
-        self.leftarrow=Button('Assignment/Assets/left_arrow.png',27,27)
+        self.leftarrow=Button('./Assets/left_arrow.png',27,27)
     def run(self):
         while True:
             self.width,self.height=self.screen.get_size()

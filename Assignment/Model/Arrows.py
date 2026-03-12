@@ -9,7 +9,7 @@ class Arrows(Button):
         super().__init__(image, width, height)
 
     def onclick(self):
-        if self.side == 'left':
-            print('Left arrow clicked')
-        elif self.side == 'right':
+        if self.side:
             print('Right arrow clicked')
+        else:
+            print('Left arrow clicked')

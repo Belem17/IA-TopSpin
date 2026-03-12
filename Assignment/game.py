@@ -40,11 +40,10 @@ class Game:
                 self.slide.position.x=slide_x
                 self.slide.position.y=slide_y
                 self.screen.fill((0,0,0))
-                self.board.display(self.screen)
                 self.leftarrow.display(self.screen)
                 self.rightarrow.display(self.screen)
                 self.slide.display(self.screen)
-               
+                self.board.display(self.screen)
             self.leftarrow.process()
             self.rightarrow.process()
             self.slide.process()

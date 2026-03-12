@@ -7,7 +7,6 @@ class Button:
         self.width = width
         self.height = height
         self.image = pygame.image.load(image)
-        self.onclickFunction = self.onclick
         self.buttonRect = pygame.Rect(self.position.x, self.position.y, self.width, self.height)
         self.alreadyPressed = False
 
@@ -26,5 +25,4 @@ class Button:
         self.buttonRect.topleft = (self.position.x, self.position.y)
         screen.blit(self.image, (self.position.x, self.position.y))
 
-    def onclick(self):
-        print('this worked')
+  

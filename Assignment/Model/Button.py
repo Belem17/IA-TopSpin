@@ -10,14 +10,14 @@ class Button:
         self.buttonRect = pygame.Rect(self.position.x, self.position.y, self.width, self.height)
         self.alreadyPressed = False
 
-    def process(self):
+    def process(self,board):
         mousePos = pygame.mouse.get_pos()
         self.buttonRect.topleft = (self.position.x, self.position.y)
         if self.buttonRect.collidepoint(mousePos):
             if pygame.mouse.get_pressed(num_buttons=3)[0]:
                 if not self.alreadyPressed:
                     self.alreadyPressed = True
-                    self.onclickFunction()
+                    self.onclickFunction(board)
             else:
                 self.alreadyPressed = False
 

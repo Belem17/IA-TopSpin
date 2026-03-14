@@ -38,9 +38,9 @@ class Board:
             screen.blit(text, (actual_x, actual_y))
 
     def process(self):
-        self.leftarrow.process()
-        self.rightarrow.process()
-        self.slide.process()
+        self.leftarrow.process(self)
+        self.rightarrow.process(self)
+        self.slide.process(self)
 
     def update(self,screen):
         x = (screen.width- self.width) // 2

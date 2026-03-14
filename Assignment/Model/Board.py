@@ -9,25 +9,30 @@ class Board:
         self.image=pygame.image.load('./Assets/Board.png')
         self.position= Position(95,116)
         self.slots_offsets = [
-           (64.5, 74.5),(100,60),(145.5,54),(192,54),(240,54),(284,54)
-          ,(330,60),(366,74.5),(380,110),(380,150),(368,185),(332,195)
-          ,(285,196),(240,196),(195,196),(150,196),(100,196),(70,185)
-          ,(55,150),(50,110)]
+           (62, 80),(95,65),
+           (140,60),(185,60),(230,60),
+           (280,60),(325,62),(365,75),
+           (375,115),(375,155),(365,190),
+           (330,200),(280,200),(235,200),
+           (190,200),(145,200),(100,200),
+           (65,190),(50,155),(50,115)]
         self.leftarrow=Arrows('./Assets/left_arrow.png',27,27,False)
         self.rightarrow=Arrows('./Assets/right_arrow.png',27,27,True)
         self.slide=Slide('./Assets/slide.png',185,150) 
-        self.font = pygame.font.SysFont('Arial', 32)
-        self.color=(255, 0, 0)
+        self.font = pygame.font.SysFont('Arial', 22)
+        self.color=(0, 0, 0)
+        self.tiles=list(str(t) for t in range(1,21))
 
 
 
     def display(self,screen):
+        screen.fill((0,0,0))
         screen.blit(self.image,(self.position.x,self.position.y))
         self.slide.display(screen)
         self.leftarrow.display(screen)
         self.rightarrow.display(screen)
-        for offset_x, offset_y in self.slots_offsets:
-            text = self.font.render('1', True, self.color)
+        for i,(offset_x, offset_y) in zip(self.tiles,self.slots_offsets):
+            text = self.font.render(i, True, self.color)
             actual_x = self.position.x + offset_x
             actual_y = self.position.y + offset_y
             screen.blit(text, (actual_x, actual_y))

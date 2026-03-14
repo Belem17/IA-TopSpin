@@ -19,10 +19,7 @@ class Game:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
-
         
-                self.screen.fill((0,0,0))
-
             self.board.update(self.screen)
             self.board.display(self.screen)
             self.board.process()

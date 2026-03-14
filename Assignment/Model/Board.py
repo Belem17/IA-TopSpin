@@ -1,5 +1,7 @@
 import pygame
 from Model.Components.Position import Position
+from Model.Arrows import Arrows
+from Model.Slide import Slide
 class Board:
     def __init__(self):
         self.width=450
@@ -7,11 +9,13 @@ class Board:
         self.image=pygame.image.load('./Assets/Board.png')
         self.position= Position(95,116)
         self.slots_offsets = [
-          (64.5, 74.5),(100,60), (145.5,54),(192,54),(240,54),(284,54)
-          ,(330,60),(366,74.5)
-        ]
-
-        
+           (64.5, 74.5),(100,60),(145.5,54),(192,54),(240,54),(284,54)
+          ,(330,60),(366,74.5),(380,110),(380,150),(368,185),(332,195)
+          ,(285,196),(240,196),(195,196),(150,196),(100,196),(70,185)
+          ,(55,150),(50,110)]
+        self.leftarrow=Arrows('./Assets/left_arrow.png',27,27,False)
+        self.rightarrow=Arrows('./Assets/right_arrow.png',27,27,True)
+        self.slide=Slide('./Assets/slide.png',185,150) 
         self.font = pygame.font.SysFont('Arial', 32)
         self.color=(255, 0, 0)
 
@@ -19,10 +23,35 @@ class Board:
 
     def display(self,screen):
         screen.blit(self.image,(self.position.x,self.position.y))
+        self.slide.display(screen)
+        self.leftarrow.display(screen)
+        self.rightarrow.display(screen)
         for offset_x, offset_y in self.slots_offsets:
             text = self.font.render('1', True, self.color)
             actual_x = self.position.x + offset_x
             actual_y = self.position.y + offset_y
             screen.blit(text, (actual_x, actual_y))
 
+    def process(self):
+        self.leftarrow.process()
+        self.rightarrow.process()
+        self.slide.process()
+
+    def update(self,screen):
+        x = (screen.width- self.width) // 2
+        y = (screen.height - self.height) // 2
+        arrow_x = x - self.leftarrow.width +120
+        r_arrow_x= x - self.leftarrow.width +self.width - 80
+        arrow_y = y + (self.height - self.leftarrow.height) // 2 + 25
+        slide_x= x + (self.width - self.slide.width) // 2 
+        slide_y= y + (self.height - self.slide.height) // 2 -44
+        if(x != self.position.x or y != self.position.y):
+            self.position.x = x
+            self.position.y = y
+            self.leftarrow.position.x=arrow_x
+            self.leftarrow.position.y=arrow_y
+            self.rightarrow.position.x=r_arrow_x
+            self.rightarrow.position.y=arrow_y
+            self.slide.position.x=slide_x
+            self.slide.position.y=slide_y
     

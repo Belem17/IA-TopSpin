@@ -11,11 +11,11 @@ class Arrows(Button):
     def onclick(self,board):
         if self.side:
             self.right(board)
-            print('Right arrow clicked')
+            
            
         else:
             self.left(board)
-            print('Left arrow clicked')
+            
 
     def left(self, board):
         board.tiles[:]= board.tiles[1:]+board.tiles[:1]

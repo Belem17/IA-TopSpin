@@ -10,12 +10,13 @@ class Board:
         self.position= Position(95,116)
         self.slots_offsets = [
            (62, 80),(95,65),
-           (140,60),(185,60),(230,60),
-           (280,60),(325,62),(365,75),
+           (140,60),(185,60),(230,60),(280,60)
+           ,(325,62),(365,75),
            (375,115),(375,155),(365,190),
            (330,200),(280,200),(235,200),
            (190,200),(145,200),(100,200),
-           (65,190),(50,155),(50,115)]
+           (65,190),(50,155),(50,115)
+           ]
         self.leftarrow=Arrows('./Assets/left_arrow.png',27,27,False)
         self.rightarrow=Arrows('./Assets/right_arrow.png',27,27,True)
         self.slide=Slide('./Assets/slide.png',185,150) 

@@ -11,8 +11,6 @@ class Arrows(Button):
     def onclick(self,board):
         if self.side:
             self.right(board)
-            
-           
         else:
             self.left(board)
             

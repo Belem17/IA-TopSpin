@@ -2,6 +2,7 @@ import pygame
 from Model.Components.Position import Position
 from Model.Arrows import Arrows
 from Model.Slide import Slide
+from Model.Mix import Mix
 class Board:
     def __init__(self):
         self.width=450
@@ -23,6 +24,7 @@ class Board:
         self.font = pygame.font.SysFont('Arial', 22)
         self.color=(0, 0, 0)
         self.tiles=list(str(t) for t in range(1,21))
+        self.mix=Mix('./Assets/mix.png',100,50)
 
 
 
@@ -32,6 +34,7 @@ class Board:
         self.slide.display(screen)
         self.leftarrow.display(screen)
         self.rightarrow.display(screen)
+        self.mix.display(screen)
         for i,(offset_x, offset_y) in zip(self.tiles,self.slots_offsets):
             text = self.font.render(i, True, self.color)
             actual_x = self.position.x + offset_x
@@ -42,6 +45,7 @@ class Board:
         self.leftarrow.process(self)
         self.rightarrow.process(self)
         self.slide.process(self)
+        self.mix.process(self)
 
     def update(self,screen):
         x = (screen.width- self.width) // 2
@@ -51,6 +55,8 @@ class Board:
         arrow_y = y + (self.height - self.leftarrow.height) // 2 + 25
         slide_x= x + (self.width - self.slide.width) // 2 
         slide_y= y + (self.height - self.slide.height) // 2 -44
+        button_y= y-(self.height)//2 +400
+        mix_x= x + self.width//2 - 150
         if(x != self.position.x or y != self.position.y):
             self.position.x = x
             self.position.y = y
@@ -60,4 +66,6 @@ class Board:
             self.rightarrow.position.y=arrow_y
             self.slide.position.x=slide_x
             self.slide.position.y=slide_y
+            self.mix.position.y=button_y
+            self.mix.position.x=mix_x
     

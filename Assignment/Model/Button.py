@@ -8,6 +8,8 @@ class Button:
         self.height = height
         self.buttonRect = pygame.Rect(self.position.x, self.position.y, self.width, self.height)
         self.isPressed = False
+        self.onclickFunction = None
+
 
     def process(self,board):
         mousePos = pygame.mouse.get_pos()
@@ -16,9 +18,11 @@ class Button:
             if pygame.mouse.get_pressed(num_buttons=3)[0]:
                 if not self.isPressed:
                     self.isPressed = True
-                    self.onclickFunction(board)
+                    result = self.onclickFunction(board)
+                    return result
             else:
                 self.isPressed = False
+        return None
 
 
   

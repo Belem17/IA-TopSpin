@@ -3,7 +3,9 @@ from Model.Components.Position import Position
 from Model.Arrows import Arrows
 from Model.Slide import Slide
 from Model.Mix import Mix
-from Model.Solve import Solve
+# from Model.Solve import Solve
+from GameLogic.mechanics import BoardState, apply_mix_move
+
 class Board:
     def __init__(self):
         self.width=450
@@ -24,9 +26,20 @@ class Board:
         self.slide=Slide('./Assets/slide.png',185,150) 
         self.font = pygame.font.SysFont('Arial', 22)
         self.color=(0, 0, 0)
-        self.tiles=list(str(t) for t in range(1,21))
         self.mix=Mix(100,50)
         # self.solve=Solve(100,50)
+        self._state = apply_mix_move(BoardState.goal_state())
+
+    @property
+    def tiles(self):
+        return self._state.copy_to_list()
+
+    @tiles.setter
+    def tiles(self, value):
+        if isinstance(value, list):
+            self._state = BoardState.from_list(value)
+        else:
+            self._state = BoardState.from_list(list(value))
 
     def display(self,screen):
         screen.fill((0,0,0))
@@ -72,4 +85,13 @@ class Board:
             self.mix.position.x=mix_x
             # self.solve.position.y=button_y
             # self.solve.position.x=mix_x+150
+
+    def get_state(self):
+        return self._state
+        
+    def set_state(self, state):
+        if isinstance(state, BoardState):
+            self._state = state
+        else:
+            self._state = BoardState.from_list(list(state))
     

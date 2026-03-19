@@ -1,7 +1,7 @@
-from Model.Button import Button
+from Model.ImageButton import ImageButton
 
 
-class Arrows(Button):
+class Arrows(ImageButton):
 
     def __init__(self, image, width, height,side):
         self.side=side

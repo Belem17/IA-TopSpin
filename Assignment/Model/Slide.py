@@ -1,6 +1,6 @@
-from Model.Button import Button
+from Model.ImageButton import ImageButton
 
-class Slide(Button):
+class Slide(ImageButton):
     
     def __init__(self, image, width, height):
         self.onclickFunction = self.onclick

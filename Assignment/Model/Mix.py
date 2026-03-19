@@ -5,7 +5,7 @@ class Mix(TextButton):
     
     def __init__(self, width, height):
         self.onclickFunction = self.onclick
-        super().__init__('Mix me', width, height)
+        super().__init__('Mix', width, height)
 
     def onclick(self,board):
         random.shuffle(board.tiles)

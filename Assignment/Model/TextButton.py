@@ -5,6 +5,7 @@ from Model.Components.Position import Position
 class TextButton(Button):
     def __init__(self, text, width, height):
         super().__init__(width, height)
+
         self.text = text
         self.color = pygame.Color(108, 185, 160)
         self.pressedColor = pygame.Color(80, 140, 120)

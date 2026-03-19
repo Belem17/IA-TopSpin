@@ -2,14 +2,13 @@ import pygame
 from Model.Components.Position import Position
 
 class Button:
-    def __init__(self, width, height):
+    def __init__(self, width, height, onclickFunction=None):
         self.position = Position(0, 0)
         self.width = width
         self.height = height
         self.buttonRect = pygame.Rect(self.position.x, self.position.y, self.width, self.height)
         self.isPressed = False
-        self.onclickFunction = None
-
+        self.onclickFunction = onclickFunction
 
     def process(self,board):
         mousePos = pygame.mouse.get_pos()

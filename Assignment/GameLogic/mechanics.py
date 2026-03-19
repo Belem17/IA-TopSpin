@@ -4,17 +4,13 @@ import random
 
 def apply_left_move(state):
     tiles = state.copy_to_list()
-    if len(tiles) > 0:
-        first_tile = tiles.pop(0)
-        tiles.append(first_tile)
+    tiles[:]= tiles[1:]+tiles[:1]
     return BoardState.from_list(tiles)
 
 
 def apply_right_move(state):
     tiles = state.copy_to_list()
-    if len(tiles) > 0:
-        last_tile = tiles.pop()
-        tiles.insert(0, last_tile)
+    tiles[:]= tiles[-1:]+tiles[:-1]
     return BoardState.from_list(tiles)
 
 

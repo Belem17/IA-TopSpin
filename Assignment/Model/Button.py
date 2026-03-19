@@ -9,6 +9,7 @@ class Button:
         self.image = pygame.image.load(image)
         self.buttonRect = pygame.Rect(self.position.x, self.position.y, self.width, self.height)
         self.alreadyPressed = False
+        self.onclickFunction = None
 
     def process(self,board):
         mousePos = pygame.mouse.get_pos()
@@ -17,9 +18,11 @@ class Button:
             if pygame.mouse.get_pressed(num_buttons=3)[0]:
                 if not self.alreadyPressed:
                     self.alreadyPressed = True
-                    self.onclickFunction(board)
+                    result = self.onclickFunction(board)
+                    return result
             else:
                 self.alreadyPressed = False
+        return None
 
     def display(self, screen):
         self.buttonRect.topleft = (self.position.x, self.position.y)

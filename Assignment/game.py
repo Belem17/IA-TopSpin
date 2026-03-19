@@ -2,29 +2,31 @@ import pygame
 from Model.Board import Board
 
 
-
 class Game:
- 
+
     def __init__(self):
         pygame.init()
-        pygame.display.set_caption('Top Spin')
+        pygame.display.set_caption("Top Spin")
         self.width, self.height = 640, 480
-        self.screen=pygame.display.set_mode((self.width,self.height),pygame.RESIZABLE)
-        self.clock=pygame.time.Clock()
-        self.board=Board()
+        self.screen = pygame.display.set_mode(
+            (self.width, self.height), pygame.RESIZABLE
+        )
+        self.clock = pygame.time.Clock()
+        self.board = Board()
 
     def run(self):
         while True:
-            self.width,self.height=self.screen.get_size()
+            self.width, self.height = self.screen.get_size()
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     return
-        
+
             self.board.update(self.screen)
             self.board.display(self.screen)
             self.board.process()
             pygame.display.update()
             self.clock.tick(60)
+
 
 Game().run()

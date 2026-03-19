@@ -1,14 +1,15 @@
 from Model.ImageButton import ImageButton
 from GameLogic.mechanics import apply_left_move, apply_right_move
 
+
 class Arrows(ImageButton):
 
-    def __init__(self, image, width, height,side):
+    def __init__(self, image, width, height, side):
         super().__init__(image, width, height)
-        self.side=side
+        self.side = side
         self.onclickFunction = self.onclick
 
-    def onclick(self,board):
+    def onclick(self, board):
         if self.side:
             board.tiles = apply_right_move(board._state).tiles
         else:

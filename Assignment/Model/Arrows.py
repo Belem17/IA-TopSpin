@@ -1,8 +1,7 @@
-from Model.Button import Button
+from Model.ImageButton import ImageButton
 from GameLogic.mechanics import apply_left_move, apply_right_move
 
-
-class Arrows(Button):
+class Arrows(ImageButton):
 
     def __init__(self, image, width, height,side):
         super().__init__(image, width, height)

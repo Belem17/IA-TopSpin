@@ -1,8 +1,8 @@
-from Model.Button import Button
+from Model.ImageButton import ImageButton
 from GameLogic.mechanics import apply_slide_move
 
-class Slide(Button):
-     
+class Slide(ImageButton):
+  
     def __init__(self, image, width, height):
         super().__init__(image, width, height)
         self.onclickFunction = self.onclick

@@ -3,6 +3,7 @@ from Model.Components.Position import Position
 from Model.Arrows import Arrows
 from Model.Slide import Slide
 from Model.Mix import Mix
+# from Model.Solve import Solve
 from GameLogic.mechanics import BoardState, apply_mix_move
 
 class Board:
@@ -25,8 +26,9 @@ class Board:
         self.slide=Slide('./Assets/slide.png',185,150) 
         self.font = pygame.font.SysFont('Arial', 22)
         self.color=(0, 0, 0)
+        self.mix=Mix(100,50)
+        # self.solve=Solve(100,50)
         self._state = apply_mix_move(BoardState.goal_state())
-        self.mix=Mix('./Assets/mix.png',100,50)
 
     @property
     def tiles(self):
@@ -46,6 +48,7 @@ class Board:
         self.leftarrow.display(screen)
         self.rightarrow.display(screen)
         self.mix.display(screen)
+        # self.solve.display(screen)
         for i,(offset_x, offset_y) in zip(self.tiles,self.slots_offsets):
             text = self.font.render(i, True, self.color)
             actual_x = self.position.x + offset_x
@@ -57,6 +60,7 @@ class Board:
         self.rightarrow.process(self)
         self.slide.process(self)
         self.mix.process(self)
+        # self.solve.process(self)
 
     def update(self,screen):
         x = (screen.width- self.width) // 2
@@ -79,6 +83,8 @@ class Board:
             self.slide.position.y=slide_y
             self.mix.position.y=button_y
             self.mix.position.x=mix_x
+            # self.solve.position.y=button_y
+            # self.solve.position.x=mix_x+150
 
     def get_state(self):
         return self._state

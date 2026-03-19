@@ -1,11 +1,11 @@
-from Model.Button import Button
+from Model.TextButton import TextButton
 from GameLogic.mechanics import BoardState
 
-class Solve(Button):
-     
-    def __init__(self, image, width, height):
-        super().__init__(image, width, height)
+class Solve(TextButton):
+    
+    def __init__(self, width, height):
         self.onclickFunction = self.onclick
+        super().__init__('Solve', width, height)
  
     def onclick(self,board):
         board.tiles = BoardState.goal_state().tiles

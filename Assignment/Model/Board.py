@@ -3,6 +3,7 @@ from Model.Components.Position import Position
 from Model.Arrows import Arrows
 from Model.Slide import Slide
 from Model.Mix import Mix
+from Model.Solve import Solve
 class Board:
     def __init__(self):
         self.width=450
@@ -25,6 +26,7 @@ class Board:
         self.color=(0, 0, 0)
         self.tiles=list(str(t) for t in range(1,21))
         self.mix=Mix(100,50)
+        # self.solve=Solve(100,50)
 
     def display(self,screen):
         screen.fill((0,0,0))
@@ -33,6 +35,7 @@ class Board:
         self.leftarrow.display(screen)
         self.rightarrow.display(screen)
         self.mix.display(screen)
+        # self.solve.display(screen)
         for i,(offset_x, offset_y) in zip(self.tiles,self.slots_offsets):
             text = self.font.render(i, True, self.color)
             actual_x = self.position.x + offset_x
@@ -44,6 +47,7 @@ class Board:
         self.rightarrow.process(self)
         self.slide.process(self)
         self.mix.process(self)
+        # self.solve.process(self)
 
     def update(self,screen):
         x = (screen.width- self.width) // 2
@@ -66,4 +70,6 @@ class Board:
             self.slide.position.y=slide_y
             self.mix.position.y=button_y
             self.mix.position.x=mix_x
+            # self.solve.position.y=button_y
+            # self.solve.position.x=mix_x+150
     

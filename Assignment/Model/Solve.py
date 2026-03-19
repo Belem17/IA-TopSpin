@@ -1,10 +1,10 @@
-from Model.Button import Button
+from Model.TextButton import TextButton
 
-class Solve(Button):
+class Solve(TextButton):
     
-    def __init__(self, image, width, height):
+    def __init__(self, width, height):
         self.onclickFunction = self.onclick
-        super().__init__(image, width, height)
+        super().__init__('Solve', width, height)
 
     def onclick(self,board):
         print('solved')

@@ -1,5 +1,5 @@
 from Model.TextButton import TextButton
-from GameLogic.mechanics import BoardState
+from GameLogic.Mechanics import BoardState
 
 
 class Solve(TextButton):

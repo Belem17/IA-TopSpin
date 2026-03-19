@@ -1,5 +1,5 @@
 from Model.ImageButton import ImageButton
-from GameLogic.mechanics import apply_slide_move
+from GameLogic.Mechanics import apply_slide_move
 
 
 class Slide(ImageButton):

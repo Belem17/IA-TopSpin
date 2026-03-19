@@ -3,7 +3,7 @@ from Model.Components.Position import Position
 from Model.Arrows import Arrows
 from Model.Slide import Slide
 from Model.Mix import Mix
-from GameLogic.mechanics import BoardState
+from GameLogic.mechanics import BoardState, apply_mix_move
 
 class Board:
     def __init__(self):
@@ -25,7 +25,7 @@ class Board:
         self.slide=Slide('./Assets/slide.png',185,150) 
         self.font = pygame.font.SysFont('Arial', 22)
         self.color=(0, 0, 0)
-        self._state = BoardState([str(t) for t in range(1,21)])
+        self._state = apply_mix_move(BoardState.goal_state())
         self.mix=Mix('./Assets/mix.png',100,50)
 
     @property

@@ -22,3 +22,8 @@ def apply_slide_move(state):
     tiles = state.copy_to_list()
     tiles[2:6] = reversed(tiles[2:6])
     return BoardState.from_list(tiles)
+
+def apply_mix_move(state):
+    tiles = state.copy_to_list()
+    random.shuffle(tiles)
+    return BoardState.from_list(tiles)

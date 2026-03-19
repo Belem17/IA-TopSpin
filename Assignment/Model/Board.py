@@ -24,9 +24,7 @@ class Board:
         self.font = pygame.font.SysFont('Arial', 22)
         self.color=(0, 0, 0)
         self.tiles=list(str(t) for t in range(1,21))
-        self.mix=Mix('./Assets/mix.png',100,50)
-
-
+        self.mix=Mix(100,50)
 
     def display(self,screen):
         screen.fill((0,0,0))

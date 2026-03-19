@@ -5,7 +5,7 @@ from Model.Slide import Slide
 from Model.Mix import Mix
 
 # from Model.Solve import Solve
-from GameLogic.mechanics import BoardState, apply_mix_move
+from GameLogic.Mechanics import BoardState, apply_mix_move
 
 
 class Board:

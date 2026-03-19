@@ -13,9 +13,9 @@ class TextButton(Button):
 
     def display(self, screen):
         if self.isPressed:
-            pygame.draw.rect(screen, self.pressedColor, self.buttonRect)
+            pygame.draw.rect(screen, self.pressedColor, self.buttonRect, border_radius=15)
         else:
-            pygame.draw.rect(screen, self.color, self.buttonRect)
+            pygame.draw.rect(screen, self.color, self.buttonRect, border_radius=15)
         font = pygame.font.SysFont("Arial", 22)
         text_surface = font.render(self.text, True, (0, 0, 0))
         text_rect = text_surface.get_rect(center=self.buttonRect.center)

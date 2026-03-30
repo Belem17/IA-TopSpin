@@ -43,7 +43,7 @@ class Board:
         self.color = (0, 0, 0)
         self.mix = Mix(100, 50)
         # self.solve=Solve(100,50)
-        self._state = apply_mix_move(BoardState.goal_state())
+        self._state = apply_mix_move(BoardState.goal_state(20))
 
     @property
     def tiles(self):

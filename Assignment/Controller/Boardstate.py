@@ -21,5 +21,7 @@ class BoardState:
         return BoardState(tiles_list)
 
     @staticmethod
-    def goal_state():
-        return BoardState.from_list([str(i) for i in range(1, 21)])
+    def goal_state(n):
+        if(n<2):
+            return None
+        return BoardState.from_list([str(i) for i in range(1, n+1)])

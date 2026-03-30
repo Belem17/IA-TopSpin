@@ -9,4 +9,4 @@ class Slide(ImageButton):
         self.onclickFunction = self.onclick
 
     def onclick(self, board):
-        board.tiles = apply_slide_move(board._state).tiles
+        board.tiles = apply_slide_move(board._state,4).tiles

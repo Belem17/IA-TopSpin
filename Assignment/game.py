@@ -1,5 +1,6 @@
 import pygame
 from Model.Board import Board
+from View.Menu import Menu
 
 
 class Game:
@@ -13,6 +14,7 @@ class Game:
         )
         self.clock = pygame.time.Clock()
         self.board = Board()
+        self.menu = Menu(self.run)
 
     def run(self):
         while True:
@@ -28,5 +30,18 @@ class Game:
             pygame.display.update()
             self.clock.tick(60)
 
+    def start(self):
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    return
 
-Game().run()
+            self.screen.fill((0, 0, 0))
+            self.menu.display(self.screen)
+            self.menu.process()
+            pygame.display.update()
+            self.clock.tick(60)
+
+
+Game().start()

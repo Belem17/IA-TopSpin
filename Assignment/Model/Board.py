@@ -5,13 +5,14 @@ from Model.Slide import Slide
 from Model.Mix import Mix
 
 # from Model.Solve import Solve
-from GameLogic.Mechanics import BoardState, apply_mix_move
+from GameLogic.Mechanics import BoardState, setDifficulty
 
 
 class Board:
     def __init__(self):
         self.width = 450
         self.height = 249
+        self.dif = 3
         self.image = pygame.image.load("./Assets/Board.png")
         self.position = Position(95, 116)
         self.slots_offsets = [
@@ -43,7 +44,11 @@ class Board:
         self.color = (0, 0, 0)
         self.mix = Mix(100, 50)
         # self.solve=Solve(100,50)
-        self._state = apply_mix_move(BoardState.goal_state(20))
+        self._state = setDifficulty(BoardState.goal_state(20), self.dif)
+
+    def set_difficulty(self, dif):
+        self.dif = dif
+        self._state = setDifficulty(BoardState.goal_state(20), self.dif)
 
     @property
     def tiles(self):

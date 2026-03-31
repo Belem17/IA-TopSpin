@@ -14,10 +14,10 @@ def apply_right_move(state):
     return BoardState.from_list(tiles)
 
 
-def apply_slide_move(state,k):
+def apply_slide_move(state, k):
     tiles = state.copy_to_list()
-    if(k>=2 & k<=len(tiles)):
-        tiles[2:2+k] = reversed(tiles[2:2+k])
+    if k >= 2 & k <= len(tiles):
+        tiles[2 : 2 + k] = reversed(tiles[2 : 2 + k])
         return BoardState.from_list(tiles)
     return state
 
@@ -25,4 +25,22 @@ def apply_slide_move(state,k):
 def apply_mix_move(state):
     tiles = state.copy_to_list()
     random.shuffle(tiles)
+    return BoardState.from_list(tiles)
+
+
+def setDifficulty(state, dif):
+    tiles = state.copy_to_list()
+    match dif:
+        case 1:
+            data = tiles[:4]
+            random.shuffle(data)
+            tiles[:4] = data
+        case 2:
+            data = tiles[:10]
+            random.shuffle(data)
+            tiles[:10] = data
+        case 3:
+            state = apply_mix_move(state)
+            tiles = state.copy_to_list()
+
     return BoardState.from_list(tiles)

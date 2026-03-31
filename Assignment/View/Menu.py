@@ -7,8 +7,11 @@ class Menu:
         self.start = TextButton("Start", 100, 50)
         self.start.onclickFunction = lambda board: start()
         self.Easy = TextButton("Easy", 100, 50)
+        self.Easy.onclickFunction = lambda board: board.set_difficulty(1)
         self.Difficult = TextButton("Hard", 100, 50)
+        self.Difficult.onclickFunction = lambda board: board.set_difficulty(3)
         self.Medium = TextButton("Medium", 100, 50)
+        self.Medium.onclickFunction = lambda board: board.set_difficulty(2)
         self.Quit = TextButton("Exit", 100, 50)
         self.Quit.onclickFunction = lambda board: pygame.event.post(
             pygame.event.Event(pygame.QUIT)
@@ -32,9 +35,9 @@ class Menu:
         self.Medium.display(screen)
         self.Quit.display(screen)
 
-    def process(self):
-        self.start.process(None)
-        self.Easy.process(None)
-        self.Medium.process(None)
-        self.Difficult.process(None)
-        self.Quit.process(None)
+    def process(self, board):
+        self.start.process(board)
+        self.Easy.process(board)
+        self.Medium.process(board)
+        self.Difficult.process(board)
+        self.Quit.process(board)

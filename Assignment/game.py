@@ -21,9 +21,8 @@ class Game:
             self.width, self.height = self.screen.get_size()
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    pygame.quit()
+                    pygame.event.post(event)
                     return
-
             self.board.update(self.screen)
             self.board.display(self.screen)
             self.board.process()
@@ -39,7 +38,7 @@ class Game:
 
             self.screen.fill((0, 0, 0))
             self.menu.display(self.screen)
-            self.menu.process()
+            self.menu.process(self.board)
             pygame.display.update()
             self.clock.tick(60)
 

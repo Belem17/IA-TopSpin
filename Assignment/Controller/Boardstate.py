@@ -22,6 +22,6 @@ class BoardState:
 
     @staticmethod
     def goal_state(n):
-        if(n<2):
+        if n < 2:
             return None
-        return BoardState.from_list([str(i) for i in range(1, n+1)])
+        return BoardState.from_list([str(i) for i in range(1, n + 1)])

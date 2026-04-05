@@ -1,5 +1,5 @@
 from Model.ImageButton import ImageButton
-from GameLogic.Mechanics import apply_left_move, apply_right_move
+from GameLogic.Operators import apply_left_move, apply_right_move
 
 
 class Arrows(ImageButton):

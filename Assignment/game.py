@@ -33,6 +33,7 @@ class Game:
                             pygame.quit()
                             return
                         else:
+                            self.board.reset()
                             self.state = "MENU"
 
             self.screen.fill((0, 0, 0))

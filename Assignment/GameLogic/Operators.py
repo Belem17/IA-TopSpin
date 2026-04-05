@@ -2,28 +2,29 @@ from Controller.Boardstate import BoardState
 import random
 
 
-def apply_left_move(state):
-    tiles = state.copy_to_list()
+def apply_left_move(state: BoardState):
+    tiles: list[str] = state.copy_to_list()
     tiles[:] = tiles[1:] + tiles[:1]
     return BoardState.from_list(tiles)
 
 
-def apply_right_move(state):
-    tiles = state.copy_to_list()
+def apply_right_move(state: BoardState):
+    tiles: list[str] = state.copy_to_list()
     tiles[:] = tiles[-1:] + tiles[:-1]
     return BoardState.from_list(tiles)
 
 
-def apply_slide_move(state, k):
-    tiles = state.copy_to_list()
-    if k >= 2 & k <= len(tiles):
+def apply_slide_move(state: BoardState, k: int):
+    tiles: list[str] = state.copy_to_list()
+    # The slide always affects pieces at index 2 to 2+k
+    if k >= 2 and k <= len(tiles):
         tiles[2 : 2 + k] = reversed(tiles[2 : 2 + k])
         return BoardState.from_list(tiles)
     return state
 
 
-def apply_mix_move(state):
-    tiles = state.copy_to_list()
+def apply_mix_move(state: BoardState):
+    tiles: list[str] = state.copy_to_list()
     random.shuffle(tiles)
     return BoardState.from_list(tiles)
 

@@ -4,9 +4,9 @@ from Model.Components.Position import Position
 from Model.Arrows import Arrows
 from Model.Slide import Slide
 from Model.Mix import Mix
-
-# from Model.Solve import Solve
-from GameLogic.Mechanics import BoardState, setDifficulty
+from Model.Solve import SolveButton
+from Model.Dropdown import Dropdown
+from GameLogic.Operators import BoardState, setDifficulty
 
 
 class Board:
@@ -30,6 +30,13 @@ class Board:
         self.slide = Slide(self.L, 40)
         self.mix = Mix(100, 40)
         
+        self.algorithm_dropdown = Dropdown(["BFS", "DFS"], 100, 40)
+        self.solve_button = SolveButton(100, 40)
+        
+        self.solution_path = []
+        self.last_update_time = 0
+        self.is_won = False
+        
         self.set_n_pieces(self.n_pieces)
 
     def generate_slots(self):
@@ -38,7 +45,6 @@ class Board:
         
         cx, cy = self.board_w / 2, self.board_h / 2
         
-        # Center indices 2 to 2+(k-1) on the top straight
         center_idx = 2 + (self.slide.k - 1) / 2
         offset = (center_idx * spacing) - (self.L / 2)
         
@@ -66,22 +72,23 @@ class Board:
     def set_difficulty(self, dif):
         self.dif = dif
         self._state = setDifficulty(BoardState.goal_state(self.n_pieces), self.dif)
+        self.is_won = False
 
     def set_n_pieces(self, n):
         self.n_pieces = n
-        # Dynamic slide length: k = n/5 (at least 2)
         self.slide.k = max(2, int(n / 5))
         
         self._state = setDifficulty(BoardState.goal_state(self.n_pieces), self.dif)
         self.piece_radius = max(10, min(18, int(self.R * math.pi / self.n_pieces * 0.9)))
         self.font = pygame.font.SysFont("Arial", max(14, int(self.piece_radius * 1.2)), bold=True)
         
-        # Recalculate slide width to cover k pieces exactly
         perimeter = 2 * self.L + 2 * math.pi * self.R
         spacing = perimeter / self.n_pieces
         self.slide.width = spacing * (self.slide.k - 1) + self.piece_radius * 2.5
         
         self.generate_slots()
+        self.solution_path = []
+        self.is_won = False
 
     @property
     def tiles(self):
@@ -98,28 +105,33 @@ class Board:
         screen.fill((0, 0, 0))
         cx, cy = self.position.x + self.board_w / 2, self.position.y + self.board_h / 2
         
-        # Outer track
         pygame.draw.circle(screen, self.track_color, (int(cx - self.L / 2), int(cy)), self.R + 30)
         pygame.draw.circle(screen, self.track_color, (int(cx + self.L / 2), int(cy)), self.R + 30)
         pygame.draw.rect(screen, self.track_color, (int(cx - self.L / 2), int(cy - self.R - 30), int(self.L), int(2 * self.R + 60)))
         
-        # Inner track cutout
         pygame.draw.circle(screen, (0, 0, 0), (int(cx - self.L / 2), int(cy)), self.R - 30)
         pygame.draw.circle(screen, (0, 0, 0), (int(cx + self.L / 2), int(cy)), self.R - 30)
         pygame.draw.rect(screen, (0, 0, 0), (int(cx - self.L / 2), int(cy - self.R + 30), int(self.L), int(2 * self.R - 60)))
 
-        # Draw the Slide highlight
+        for idx, color, label in [(0, (0, 255, 0), "1"), (-1, (255, 0, 0), str(self.n_pieces))]:
+            off_x, off_y = self.slots_offsets[idx]
+            pygame.draw.circle(screen, color, (int(self.position.x + off_x), int(self.position.y + off_y)), self.piece_radius + 5, 2)
+            lbl_font = pygame.font.SysFont("Arial", 12, bold=True)
+            lbl_text = lbl_font.render(label, True, color)
+            screen.blit(lbl_text, (int(self.position.x + off_x - 5), int(self.position.y + off_y - self.piece_radius - 20)))
+
         self.slide.display(screen)
         
         self.leftarrow.display(screen)
         self.rightarrow.display(screen)
         self.mix.display(screen)
+        self.solve_button.display(screen)
+        self.algorithm_dropdown.display(screen)
         
         for i, (offset_x, offset_y) in zip(self.tiles, self.slots_offsets):
             actual_x = self.position.x + offset_x
             actual_y = self.position.y + offset_y
             
-            # Piece circle
             pygame.draw.circle(screen, self.piece_color, (int(actual_x), int(actual_y)), self.piece_radius)
             pygame.draw.circle(screen, (150, 150, 150), (int(actual_x), int(actual_y)), self.piece_radius, 2)
             
@@ -127,11 +139,38 @@ class Board:
             text_rect = text.get_rect(center=(int(actual_x), int(actual_y)))
             screen.blit(text, text_rect)
 
+        if self.is_won:
+            win_font = pygame.font.SysFont("Arial", 40, bold=True)
+            win_text = win_font.render("PUZZLE SOLVED!", True, (0, 255, 0))
+            win_rect = win_text.get_rect(center=(cx, cy))
+            overlay = pygame.Surface((screen.get_width(), screen.get_height()), pygame.SRCALPHA)
+            overlay.fill((0, 0, 0, 150))
+            screen.blit(overlay, (0, 0))
+            screen.blit(win_text, win_rect)
+
     def process(self):
+        if self.is_won:
+            return
+
+        if self.solution_path:
+            current_time = pygame.time.get_ticks()
+            if current_time - self.last_update_time > 200:
+                next_state = self.solution_path.pop(0)
+                self.set_state(next_state)
+                self.last_update_time = current_time
+                if not self.solution_path and self._state == BoardState.goal_state(self.n_pieces):
+                    self.is_won = True
+            return
+
         self.leftarrow.process(self)
         self.rightarrow.process(self)
         self.slide.process(self)
         self.mix.process(self)
+        self.solve_button.process(self)
+        self.algorithm_dropdown.process(self)
+        
+        if self._state == BoardState.goal_state(self.n_pieces):
+            self.is_won = True
 
     def update(self, screen):
         sw, sh = screen.get_size()
@@ -143,17 +182,28 @@ class Board:
         
         cx, cy = x + self.board_w // 2, y + self.board_h // 2
         
-        self.leftarrow.position.x = cx - self.L / 2 - self.R - 75
+        self.leftarrow.position.x = cx - self.L / 2 - self.R - 60
         self.leftarrow.position.y = cy - self.leftarrow.height // 2
         
-        self.rightarrow.position.x = cx + self.L / 2 + self.R + 50
+        self.rightarrow.position.x = cx + self.L / 2 + self.R + 30
         self.rightarrow.position.y = cy - self.rightarrow.height // 2
         
         self.slide.position.x = cx - self.slide.width / 2
         self.slide.position.y = cy - self.R - self.slide.height // 2
         
-        self.mix.position.x = cx - self.mix.width // 2
+        self.mix.position.x = cx - self.mix.width // 2 - 120
         self.mix.position.y = cy + self.R + 50
+        
+        self.algorithm_dropdown.position.x = cx - self.algorithm_dropdown.width // 2
+        self.algorithm_dropdown.position.y = cy + self.R + 50
+        
+        self.solve_button.position.x = cx + self.solve_button.width // 2 + 20
+        self.solve_button.position.y = cy + self.R + 50
+
+    def reset(self):
+        self.solution_path = []
+        self.is_won = False
+        self.last_update_time = 0
 
     def get_state(self):
         return self._state

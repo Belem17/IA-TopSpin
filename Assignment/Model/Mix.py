@@ -1,5 +1,5 @@
 from Model.TextButton import TextButton
-from GameLogic.Mechanics import apply_mix_move
+from GameLogic.Operators import apply_mix_move
 
 
 class Mix(TextButton):

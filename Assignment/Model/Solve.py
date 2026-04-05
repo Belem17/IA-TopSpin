@@ -1,13 +1,31 @@
+from Controller.Algorithms import DFS, BFS
 from Model.TextButton import TextButton
-from GameLogic.Mechanics import BoardState
+from GameLogic.Operators import BoardState
+from GameLogic.Tree import Node
 
 
-class Solve(TextButton):
+class SolveButton(TextButton):
 
     def __init__(self, width, height):
-        self.onclickFunction = self.onclick
         super().__init__("Solve", width, height)
+        self.onclickFunction = self.onclick
 
     def onclick(self, board):
-        board.tiles = BoardState.goal_state().tiles
-        print("solved")
+        start_node = Node(board.get_state())
+        goal = BoardState.goal_state(board.n_pieces)
+        
+        algorithm_name = board.algorithm_dropdown.get_selected_option()
+        
+        if algorithm_name == "BFS":
+            search_alg = BFS(start_node, goal, board=board)
+        elif algorithm_name == "DFS":
+            search_alg = DFS(start_node, goal, board=board)
+        else:
+            print(f"Algorithm {algorithm_name} not implemented.")
+            return
+
+        if search_alg.search():
+            board.solution_path = search_alg.path
+            board.last_update_time = 0
+        else:
+            print(f"{algorithm_name}: No path found.")

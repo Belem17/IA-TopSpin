@@ -1,6 +1,6 @@
 import pygame
 from Model.Button import Button
-from GameLogic.Mechanics import apply_slide_move
+from GameLogic.Operators import apply_slide_move
 
 
 class Slide(Button):

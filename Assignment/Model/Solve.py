@@ -1,4 +1,5 @@
-from Controller.Algorithms import DFS, BFS
+from Controller.Algorithms import DFS, BFS, WeightedAStar
+from Controller.Heuristics import hamming_distance, manhattan_distance
 from Model.TextButton import TextButton
 from GameLogic.Operators import BoardState
 from GameLogic.Tree import Node
@@ -20,6 +21,10 @@ class SolveButton(TextButton):
             search_alg = BFS(start_node, goal, board=board)
         elif algorithm_name == "DFS":
             search_alg = DFS(start_node, goal, board=board)
+        elif algorithm_name == "WA* (Hamming)":
+            search_alg = WeightedAStar(start_node, goal, hamming_distance, weight=1.5, board=board)
+        elif algorithm_name == "WA* (Manhattan)":
+            search_alg = WeightedAStar(start_node, goal, manhattan_distance, weight=1.5, board=board)
         else:
             print(f"Algorithm {algorithm_name} not implemented.")
             return

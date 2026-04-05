@@ -30,7 +30,7 @@ class Board:
         self.slide = Slide(self.L, 40)
         self.mix = Mix(100, 40)
         
-        self.algorithm_dropdown = Dropdown(["BFS", "DFS"], 100, 40)
+        self.algorithm_dropdown = Dropdown(["BFS", "DFS", "WA* (Hamming)", "WA* (Manhattan)"], 140, 40)
         self.solve_button = SolveButton(100, 40)
         
         self.solution_path = []

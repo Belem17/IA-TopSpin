@@ -16,10 +16,10 @@ class Menu:
         self.Difficult.onclickFunction = self.set_hard
         
         self.DecPieces = TextButton("-", 50, 50)
-        self.DecPieces.onclickFunction = lambda board: board.set_n_pieces(max(4, board.n_pieces - 1))
+        self.DecPieces.onclickFunction = lambda board: board.set_n_pieces(max(5, board.n_pieces - 5))
         
         self.IncPieces = TextButton("+", 50, 50)
-        self.IncPieces.onclickFunction = lambda board: board.set_n_pieces(min(50, board.n_pieces + 1))
+        self.IncPieces.onclickFunction = lambda board: board.set_n_pieces(min(20, board.n_pieces + 5))
         
         self.Quit = TextButton("Exit", 120, 50)
         self.Quit.onclickFunction = lambda board: pygame.event.post(

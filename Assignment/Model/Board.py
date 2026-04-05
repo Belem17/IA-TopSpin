@@ -38,7 +38,9 @@ class Board:
         
         cx, cy = self.board_w / 2, self.board_h / 2
         
-        offset = (3.5 * spacing) - (self.L / 2)
+        # Center indices 2 to 2+(k-1) on the top straight
+        center_idx = 2 + (self.slide.k - 1) / 2
+        offset = (center_idx * spacing) - (self.L / 2)
         
         self.slots_offsets = []
         for i in range(self.n_pieces):
@@ -67,10 +69,19 @@ class Board:
 
     def set_n_pieces(self, n):
         self.n_pieces = n
-        self.generate_slots()
+        # Dynamic slide length: k = n/5 (at least 2)
+        self.slide.k = max(2, int(n / 5))
+        
         self._state = setDifficulty(BoardState.goal_state(self.n_pieces), self.dif)
         self.piece_radius = max(10, min(18, int(self.R * math.pi / self.n_pieces * 0.9)))
         self.font = pygame.font.SysFont("Arial", max(14, int(self.piece_radius * 1.2)), bold=True)
+        
+        # Recalculate slide width to cover k pieces exactly
+        perimeter = 2 * self.L + 2 * math.pi * self.R
+        spacing = perimeter / self.n_pieces
+        self.slide.width = spacing * (self.slide.k - 1) + self.piece_radius * 2.5
+        
+        self.generate_slots()
 
     @property
     def tiles(self):
@@ -87,14 +98,17 @@ class Board:
         screen.fill((0, 0, 0))
         cx, cy = self.position.x + self.board_w / 2, self.position.y + self.board_h / 2
         
+        # Outer track
         pygame.draw.circle(screen, self.track_color, (int(cx - self.L / 2), int(cy)), self.R + 30)
         pygame.draw.circle(screen, self.track_color, (int(cx + self.L / 2), int(cy)), self.R + 30)
         pygame.draw.rect(screen, self.track_color, (int(cx - self.L / 2), int(cy - self.R - 30), int(self.L), int(2 * self.R + 60)))
         
+        # Inner track cutout
         pygame.draw.circle(screen, (0, 0, 0), (int(cx - self.L / 2), int(cy)), self.R - 30)
         pygame.draw.circle(screen, (0, 0, 0), (int(cx + self.L / 2), int(cy)), self.R - 30)
         pygame.draw.rect(screen, (0, 0, 0), (int(cx - self.L / 2), int(cy - self.R + 30), int(self.L), int(2 * self.R - 60)))
 
+        # Draw the Slide highlight
         self.slide.display(screen)
         
         self.leftarrow.display(screen)
@@ -105,6 +119,7 @@ class Board:
             actual_x = self.position.x + offset_x
             actual_y = self.position.y + offset_y
             
+            # Piece circle
             pygame.draw.circle(screen, self.piece_color, (int(actual_x), int(actual_y)), self.piece_radius)
             pygame.draw.circle(screen, (150, 150, 150), (int(actual_x), int(actual_y)), self.piece_radius, 2)
             
@@ -134,7 +149,7 @@ class Board:
         self.rightarrow.position.x = cx + self.L / 2 + self.R + 50
         self.rightarrow.position.y = cy - self.rightarrow.height // 2
         
-        self.slide.position.x = cx - self.L / 2
+        self.slide.position.x = cx - self.slide.width / 2
         self.slide.position.y = cy - self.R - self.slide.height // 2
         
         self.mix.position.x = cx - self.mix.width // 2

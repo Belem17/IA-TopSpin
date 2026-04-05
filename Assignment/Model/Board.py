@@ -1,4 +1,5 @@
 import pygame
+import math
 from Model.Components.Position import Position
 from Model.Arrows import Arrows
 from Model.Slide import Slide
@@ -9,46 +10,67 @@ from GameLogic.Mechanics import BoardState, setDifficulty
 
 
 class Board:
-    def __init__(self):
-        self.width = 450
-        self.height = 249
+    def __init__(self, n_pieces=10):
+        self.n_pieces = n_pieces
+        self.board_w = 450
+        self.board_h = 249
         self.dif = 3
-        self.image = pygame.image.load("./Assets/Board.png")
-        self.position = Position(95, 116)
-        self.slots_offsets = [
-            (62, 80),
-            (95, 65),
-            (140, 60),
-            (185, 60),
-            (230, 60),
-            (280, 60),
-            (325, 62),
-            (365, 75),
-            (375, 115),
-            (375, 155),
-            (365, 190),
-            (330, 200),
-            (280, 200),
-            (235, 200),
-            (190, 200),
-            (145, 200),
-            (100, 200),
-            (65, 190),
-            (50, 155),
-            (50, 115),
-        ]
-        self.leftarrow = Arrows("./Assets/left_arrow.png", 27, 27, False)
-        self.rightarrow = Arrows("./Assets/right_arrow.png", 27, 27, True)
-        self.slide = Slide("./Assets/slide.png", 185, 150)
-        self.font = pygame.font.SysFont("Arial", 22)
-        self.color = (0, 0, 0)
-        self.mix = Mix(100, 50)
-        # self.solve=Solve(100,50)
-        self._state = setDifficulty(BoardState.goal_state(20), self.dif)
+        self.position = Position(0, 0)
+        
+        self.R = 70
+        self.L = 185
+        self.slots_offsets = []
+        
+        self.track_color = (108, 185, 160)
+        self.piece_color = (255, 255, 255)
+        self.text_color = (0, 0, 0)
+        
+        self.leftarrow = Arrows("./Assets/left_arrow.png", 32, 32, False)
+        self.rightarrow = Arrows("./Assets/right_arrow.png", 32, 32, True)
+        self.slide = Slide(self.L, 40)
+        self.mix = Mix(100, 40)
+        
+        self.set_n_pieces(self.n_pieces)
+
+    def generate_slots(self):
+        perimeter = 2 * self.L + 2 * math.pi * self.R
+        spacing = perimeter / self.n_pieces
+        
+        cx, cy = self.board_w / 2, self.board_h / 2
+        
+        offset = (3.5 * spacing) - (self.L / 2)
+        
+        self.slots_offsets = []
+        for i in range(self.n_pieces):
+            dist = (i * spacing - offset) % perimeter
+            
+            if dist < self.L:
+                x = cx - self.L / 2 + dist
+                y = cy - self.R
+            elif dist < self.L + math.pi * self.R:
+                theta = (dist - self.L) / self.R - math.pi / 2
+                x = cx + self.L / 2 + self.R * math.cos(theta)
+                y = cy + self.R * math.sin(theta)
+            elif dist < 2 * self.L + math.pi * self.R:
+                x = cx + self.L / 2 - (dist - (self.L + math.pi * self.R))
+                y = cy + self.R
+            else:
+                theta = (dist - (2 * self.L + math.pi * self.R)) / self.R + math.pi / 2
+                x = cx - self.L / 2 + self.R * math.cos(theta)
+                y = cy + self.R * math.sin(theta)
+                
+            self.slots_offsets.append((x, y))
 
     def set_difficulty(self, dif):
         self.dif = dif
-        self._state = setDifficulty(BoardState.goal_state(20), self.dif)
+        self._state = setDifficulty(BoardState.goal_state(self.n_pieces), self.dif)
+
+    def set_n_pieces(self, n):
+        self.n_pieces = n
+        self.generate_slots()
+        self._state = setDifficulty(BoardState.goal_state(self.n_pieces), self.dif)
+        self.piece_radius = max(10, min(18, int(self.R * math.pi / self.n_pieces * 0.9)))
+        self.font = pygame.font.SysFont("Arial", max(14, int(self.piece_radius * 1.2)), bold=True)
 
     @property
     def tiles(self):
@@ -63,48 +85,60 @@ class Board:
 
     def display(self, screen):
         screen.fill((0, 0, 0))
-        screen.blit(self.image, (self.position.x, self.position.y))
+        cx, cy = self.position.x + self.board_w / 2, self.position.y + self.board_h / 2
+        
+        pygame.draw.circle(screen, self.track_color, (int(cx - self.L / 2), int(cy)), self.R + 30)
+        pygame.draw.circle(screen, self.track_color, (int(cx + self.L / 2), int(cy)), self.R + 30)
+        pygame.draw.rect(screen, self.track_color, (int(cx - self.L / 2), int(cy - self.R - 30), int(self.L), int(2 * self.R + 60)))
+        
+        pygame.draw.circle(screen, (0, 0, 0), (int(cx - self.L / 2), int(cy)), self.R - 30)
+        pygame.draw.circle(screen, (0, 0, 0), (int(cx + self.L / 2), int(cy)), self.R - 30)
+        pygame.draw.rect(screen, (0, 0, 0), (int(cx - self.L / 2), int(cy - self.R + 30), int(self.L), int(2 * self.R - 60)))
+
         self.slide.display(screen)
+        
         self.leftarrow.display(screen)
         self.rightarrow.display(screen)
         self.mix.display(screen)
-        # self.solve.display(screen)
+        
         for i, (offset_x, offset_y) in zip(self.tiles, self.slots_offsets):
-            text = self.font.render(i, True, self.color)
             actual_x = self.position.x + offset_x
             actual_y = self.position.y + offset_y
-            screen.blit(text, (actual_x, actual_y))
+            
+            pygame.draw.circle(screen, self.piece_color, (int(actual_x), int(actual_y)), self.piece_radius)
+            pygame.draw.circle(screen, (150, 150, 150), (int(actual_x), int(actual_y)), self.piece_radius, 2)
+            
+            text = self.font.render(i, True, self.text_color)
+            text_rect = text.get_rect(center=(int(actual_x), int(actual_y)))
+            screen.blit(text, text_rect)
 
     def process(self):
         self.leftarrow.process(self)
         self.rightarrow.process(self)
         self.slide.process(self)
         self.mix.process(self)
-        # self.solve.process(self)
 
     def update(self, screen):
-        x = (screen.width - self.width) // 2
-        y = (screen.height - self.height) // 2
-        arrow_x = x - self.leftarrow.width + 120
-        r_arrow_x = x - self.leftarrow.width + self.width - 80
-        arrow_y = y + (self.height - self.leftarrow.height) // 2 + 25
-        slide_x = x + (self.width - self.slide.width) // 2
-        slide_y = y + (self.height - self.slide.height) // 2 - 44
-        button_y = y - (self.height) // 2 + 400
-        mix_x = x + self.width // 2 - 150
-        if x != self.position.x or y != self.position.y:
-            self.position.x = x
-            self.position.y = y
-            self.leftarrow.position.x = arrow_x
-            self.leftarrow.position.y = arrow_y
-            self.rightarrow.position.x = r_arrow_x
-            self.rightarrow.position.y = arrow_y
-            self.slide.position.x = slide_x
-            self.slide.position.y = slide_y
-            self.mix.position.y = button_y
-            self.mix.position.x = mix_x
-            # self.solve.position.y=button_y
-            # self.solve.position.x=mix_x+150
+        sw, sh = screen.get_size()
+        x = (sw - self.board_w) // 2
+        y = (sh - self.board_h) // 2
+        
+        self.position.x = x
+        self.position.y = y
+        
+        cx, cy = x + self.board_w // 2, y + self.board_h // 2
+        
+        self.leftarrow.position.x = cx - self.L / 2 - self.R - 75
+        self.leftarrow.position.y = cy - self.leftarrow.height // 2
+        
+        self.rightarrow.position.x = cx + self.L / 2 + self.R + 50
+        self.rightarrow.position.y = cy - self.rightarrow.height // 2
+        
+        self.slide.position.x = cx - self.L / 2
+        self.slide.position.y = cy - self.R - self.slide.height // 2
+        
+        self.mix.position.x = cx - self.mix.width // 2
+        self.mix.position.y = cy + self.R + 50
 
     def get_state(self):
         return self._state

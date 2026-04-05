@@ -13,32 +13,38 @@ class Game:
             (self.width, self.height), pygame.RESIZABLE
         )
         self.clock = pygame.time.Clock()
-        self.board = Board()
-        self.menu = Menu(self.run)
+        self.board = Board(n_pieces=10)
+        self.menu = Menu(self.start_game)
+        self.state = "MENU"
 
-    def run(self):
+    def start_game(self):
+        self.state = "GAME"
+
+    def start(self):
         while True:
             self.width, self.height = self.screen.get_size()
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    pygame.event.post(event)
-                    return
-            self.board.update(self.screen)
-            self.board.display(self.screen)
-            self.board.process()
-            pygame.display.update()
-            self.clock.tick(60)
-
-    def start(self):
-        while True:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
                     pygame.quit()
                     return
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_ESCAPE:
+                        if self.state == "MENU":
+                            pygame.quit()
+                            return
+                        else:
+                            self.state = "MENU"
 
             self.screen.fill((0, 0, 0))
-            self.menu.display(self.screen)
-            self.menu.process(self.board)
+            
+            if self.state == "MENU":
+                self.menu.display(self.screen, self.board)
+                self.menu.process(self.board)
+            elif self.state == "GAME":
+                self.board.update(self.screen)
+                self.board.display(self.screen)
+                self.board.process()
+                
             pygame.display.update()
             self.clock.tick(60)
 

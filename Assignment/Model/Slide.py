@@ -1,12 +1,20 @@
-from Model.ImageButton import ImageButton
+import pygame
+from Model.Button import Button
 from GameLogic.Mechanics import apply_slide_move
 
 
-class Slide(ImageButton):
+class Slide(Button):
 
-    def __init__(self, image, width, height):
-        super().__init__(image, width, height)
+    def __init__(self, width, height):
+        super().__init__(width, height)
         self.onclickFunction = self.onclick
 
     def onclick(self, board):
         board.tiles = apply_slide_move(board._state, 4).tiles
+
+    def display(self, screen):
+        self.buttonRect.topleft = (self.position.x, self.position.y)
+        s = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
+        pygame.draw.rect(s, (72, 141, 118, 150), (0, 0, self.width, self.height), border_radius=10)
+        pygame.draw.rect(s, (72, 141, 118, 255), (0, 0, self.width, self.height), 2, border_radius=10)
+        screen.blit(s, (self.position.x, self.position.y))

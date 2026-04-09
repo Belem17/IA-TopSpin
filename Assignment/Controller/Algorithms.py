@@ -183,3 +183,41 @@ class WeightedAStar:
 
         print("Weighted A* search finished without finding a solution.")
         return False
+class iterativeDeepening:
+    def __init__(self,start_node,goal_state,board):
+        self.start_node=start_node
+        self.goal_state=goal_state
+        self.board=board
+        self.path = []
+        self.k = board.slide.k if board else 4
+
+    def  DLS(self,current_node,target,maxDepth):
+        self.board.set_state(current_node.state)
+        if(current_node.state==target.state):
+            print("Goal state found!")
+            path = []
+            temp_node = current_node
+            while temp_node is not None:
+                path.append(temp_node.state)
+                temp_node = temp_node.parent
+            self.path = path[::-1]
+            return True
+        if(maxDepth<=0):
+            return False
+        
+        children_states = [
+                apply_slide_move(current_node.state, self.k),
+                apply_right_move(current_node.state),
+                apply_left_move(current_node.state)
+        ]
+        for i in children_states:
+            if(self.DLS(i,target,maxDepth-1)):
+                return True
+            
+        return False
+    
+    def search(self, maxDepth):
+        for i in range(maxDepth+1):
+            if (self.DLS(self.start_node, self.target, i)):
+                return True
+        return False

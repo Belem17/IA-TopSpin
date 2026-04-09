@@ -1,4 +1,4 @@
-from Controller.Algorithms import DFS, BFS, WeightedAStar
+from Controller.Algorithms import DFS, BFS, WeightedAStar,iterativeDeepening
 from Controller.Heuristics import hamming_distance, manhattan_distance
 from Model.TextButton import TextButton
 from GameLogic.Operators import BoardState
@@ -25,6 +25,8 @@ class SolveButton(TextButton):
             search_alg = WeightedAStar(start_node, goal, hamming_distance, weight=1.5, board=board)
         elif algorithm_name == "WA* (Manhattan)":
             search_alg = WeightedAStar(start_node, goal, manhattan_distance, weight=1.5, board=board)
+        elif algorithm_name=="Iterative Deepening":
+            search_alg= iterativeDeepening(start_node,goal,board)
         else:
             print(f"Algorithm {algorithm_name} not implemented.")
             return

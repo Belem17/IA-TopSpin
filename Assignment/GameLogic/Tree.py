@@ -11,7 +11,7 @@ class Node:
         self.h = h_cost        # Heuristic: Estimated cost to goal
         self.f = float('inf')  # Total estimated cost (g + h)
 
-    def add_edge(self, to_node: Node, weight: float):
+    def add_edge(self, to_node, weight: float):
         edge = Edge(self, to_node, weight)
         self.edges.append(edge)
         return edge

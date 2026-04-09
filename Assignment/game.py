@@ -8,7 +8,7 @@ class Game:
     def __init__(self):
         pygame.init()
         pygame.display.set_caption("Top Spin")
-        self.width, self.height = 640, 480
+        self.width, self.height = 960, 720
         self.screen = pygame.display.set_mode(
             (self.width, self.height), pygame.RESIZABLE
         )
@@ -24,6 +24,13 @@ class Game:
         while True:
             self.width, self.height = self.screen.get_size()
             for event in pygame.event.get():
+                if event.type == pygame.VIDEORESIZE:
+                    width, height = event.size
+                    if width < 960:
+                        width = 960
+                    if height < 720:
+                        height = 720
+                    screen = pygame.display.set_mode((width,height), pygame.RESIZABLE)
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     return

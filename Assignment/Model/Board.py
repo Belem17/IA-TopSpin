@@ -191,13 +191,13 @@ class Board:
         self.slide.position.x = cx - self.slide.width / 2
         self.slide.position.y = cy - self.R - self.slide.height // 2
         
-        self.mix.position.x = cx - self.mix.width // 2 - 120
+        self.mix.position.x = cx - self.mix.width // 2 - 130
         self.mix.position.y = cy + self.R + 50
         
         self.algorithm_dropdown.position.x = cx - self.algorithm_dropdown.width // 2
         self.algorithm_dropdown.position.y = cy + self.R + 50
         
-        self.solve_button.position.x = cx + self.solve_button.width // 2 + 20
+        self.solve_button.position.x = cx + self.solve_button.width // 2 + 30
         self.solve_button.position.y = cy + self.R + 50
 
     def reset(self):

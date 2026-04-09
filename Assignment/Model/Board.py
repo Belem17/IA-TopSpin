@@ -31,6 +31,7 @@ class Board:
         self.mix = Mix(100, 40)
         
         self.algorithm_dropdown = Dropdown(["BFS", "DFS", "WA* (Hamming)", "WA* (Manhattan)","Iterative Deepening"], 140, 40)
+        self.maxDepth_dropdown=Dropdown(["5","10","15","20","25","35"],80,40)
         self.solve_button = SolveButton(100, 40)
         
         self.solution_path = []
@@ -127,7 +128,7 @@ class Board:
         self.mix.display(screen)
         self.solve_button.display(screen)
         self.algorithm_dropdown.display(screen)
-        
+        self.maxDepth_dropdown.display(screen)
         for i, (offset_x, offset_y) in zip(self.tiles, self.slots_offsets):
             actual_x = self.position.x + offset_x
             actual_y = self.position.y + offset_y
@@ -168,6 +169,7 @@ class Board:
         self.mix.process(self)
         self.solve_button.process(self)
         self.algorithm_dropdown.process(self)
+        self.maxDepth_dropdown.process(self)
         
         if self._state == BoardState.goal_state(self.n_pieces):
             self.is_won = True
@@ -196,6 +198,9 @@ class Board:
         
         self.algorithm_dropdown.position.x = cx - self.algorithm_dropdown.width // 2
         self.algorithm_dropdown.position.y = cy + self.R + 50
+
+        self.maxDepth_dropdown.position.x = cx - self.maxDepth_dropdown.width // 2 + 250
+        self.maxDepth_dropdown.position.y = cy + self.R + 50
         
         self.solve_button.position.x = cx + self.solve_button.width // 2 + 30
         self.solve_button.position.y = cy + self.R + 50

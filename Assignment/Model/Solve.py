@@ -26,13 +26,21 @@ class SolveButton(TextButton):
         elif algorithm_name == "WA* (Manhattan)":
             search_alg = WeightedAStar(start_node, goal, manhattan_distance, weight=1.5, board=board)
         elif algorithm_name=="Iterative Deepening":
-            search_alg= iterativeDeepening(start_node,goal,board)
+            max_depth = int(board.maxDepth_dropdown.get_selected_option())
+            search_alg = iterativeDeepening(start_node, goal, board)
         else:
             print(f"Algorithm {algorithm_name} not implemented.")
             return
 
-        if search_alg.search():
-            board.solution_path = search_alg.path
-            board.last_update_time = 0
+        if algorithm_name == "Iterative Deepening":
+            if search_alg.search(max_depth):
+                board.solution_path = search_alg.path
+                board.last_update_time = 0
+            else:
+                print(f"{algorithm_name}: No path found.")
         else:
-            print(f"{algorithm_name}: No path found.")
+            if search_alg.search():
+                board.solution_path = search_alg.path
+                board.last_update_time = 0
+            else:
+                print(f"{algorithm_name}: No path found.")

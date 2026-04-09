@@ -193,7 +193,12 @@ class iterativeDeepening:
 
     def  DLS(self,current_node,target,maxDepth):
         self.board.set_state(current_node.state)
-        if(current_node.state==target.state):
+        screen = pygame.display.get_surface()
+        if screen:
+            self.board.display(screen)
+            pygame.display.flip()
+        pygame.event.pump()
+        if(current_node.state==target):
             print("Goal state found!")
             path = []
             temp_node = current_node
@@ -211,13 +216,13 @@ class iterativeDeepening:
                 apply_left_move(current_node.state)
         ]
         for i in children_states:
-            if(self.DLS(i,target,maxDepth-1)):
+            if(self.DLS(Node(i),target,maxDepth-1)):
                 return True
             
         return False
     
     def search(self, maxDepth):
         for i in range(maxDepth+1):
-            if (self.DLS(self.start_node, self.target, i)):
+            if (self.DLS(self.start_node, self.goal_state, i)):
                 return True
         return False

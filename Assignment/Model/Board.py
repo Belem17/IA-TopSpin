@@ -30,7 +30,7 @@ class Board:
         self.slide = Slide(self.L, 40)
         self.mix = Mix(100, 40)
         
-        self.algorithm_dropdown = Dropdown(["BFS", "DFS", "WA* (Hamming)", "WA* (Manhattan)","Iterative Deepening"], 140, 40)
+        self.algorithm_dropdown = Dropdown(["BFS", "DFS", "UCS", "WA* (Hamming)", "WA* (Manhattan)","Iterative Deepening"], 140, 40)
         self.maxDepth_dropdown=Dropdown(["5","10","15","20","25","35"],80,40)
         self.solve_button = SolveButton(100, 40)
         

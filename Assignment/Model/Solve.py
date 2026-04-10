@@ -1,4 +1,4 @@
-from Controller.Algorithms import DFS, BFS, WeightedAStar,iterativeDeepening, UniformCostSearch
+from Controller.Algorithms import DFS, BFS, WeightedAStar, AStar, iterativeDeepening, UniformCostSearch
 from Controller.Heuristics import hamming_distance, manhattan_distance
 from Model.TextButton import TextButton
 from GameLogic.Operators import BoardState
@@ -23,6 +23,10 @@ class SolveButton(TextButton):
             search_alg = DFS(start_node, goal, board=board)
         elif algorithm_name == "UCS":
             search_alg = UniformCostSearch(start_node, goal, board=board)
+        elif algorithm_name == "A* (Hamming)":
+            search_alg = AStar(start_node, goal, hamming_distance, board=board)
+        elif algorithm_name == "A* (Manhattan)":
+            search_alg = AStar(start_node, goal, manhattan_distance, board=board)
         elif algorithm_name == "WA* (Hamming)":
             search_alg = WeightedAStar(start_node, goal, hamming_distance, weight=1.5, board=board)
         elif algorithm_name == "WA* (Manhattan)":

@@ -115,6 +115,76 @@ class DFS:
         print("DFS search finished without finding a solution.")
         return False
 
+class AStar:
+    def __init__(self, start_node: Node, goal_state, heuristic_func, board=None):
+        self.start_node = start_node
+        self.goal_state = goal_state
+        self.heuristic_func = heuristic_func
+        self.visited = {}
+        self.path = []
+        self.board = board
+        self.k = board.slide.k if board else 4
+
+    def search(self):
+        self.start_node.g = 0
+        self.start_node.h = self.heuristic_func(self.start_node.state, self.goal_state)
+        self.start_node.f = self.start_node.g + self.start_node.h
+        
+        pq = [(self.start_node.f, 0, self.start_node)]
+        self.visited[self.start_node.state] = 0
+        
+        counter = 1
+        expanded_nodes = 0
+        print(f"Starting A* search (k={self.k})...")
+        
+        while pq:
+            _, _, current_node = heapq.heappop(pq)
+            expanded_nodes += 1
+            
+            if expanded_nodes % 1000 == 0:
+                print(f"Explored {expanded_nodes} states...")
+                if self.board is not None:
+                    self.board.set_state(current_node.state)
+                    screen = pygame.display.get_surface()
+                    if screen:
+                        self.board.display(screen)
+                        pygame.display.flip()
+                    pygame.event.pump()
+
+            if current_node.state == self.goal_state:
+                print("Goal state found!")
+                path = []
+                temp_node = current_node
+                while temp_node is not None:
+                    path.append(temp_node.state)
+                    temp_node = temp_node.parent
+                self.path = path[::-1]
+                return True
+
+            children_states = [
+                apply_slide_move(current_node.state, self.k),
+                apply_right_move(current_node.state),
+                apply_left_move(current_node.state)
+            ]
+
+            for next_state in children_states:
+                new_g = current_node.g + 1
+                
+                if next_state not in self.visited or new_g < self.visited[next_state]:
+                    self.visited[next_state] = new_g
+                    h = self.heuristic_func(next_state, self.goal_state)
+                    f = new_g + h
+                    child_node = Node(next_state)
+                    child_node.g = new_g
+                    child_node.h = h
+                    child_node.f = f
+                    child_node.parent = current_node
+                    heapq.heappush(pq, (f, counter, child_node))
+                    counter += 1
+
+        print("A* search finished without finding a solution.")
+        return False
+
 class WeightedAStar:
     def __init__(self, start_node: Node, goal_state, heuristic_func, weight=1.5, board=None):
         self.start_node = start_node

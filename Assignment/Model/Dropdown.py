@@ -10,6 +10,8 @@ class Dropdown(Button):
         self.is_expanded = False
         self.option_buttons = []
         self.font = pygame.font.SysFont("Arial", 20)
+        self.option_font = pygame.font.SysFont("Arial", 16)
+        self.option_height = int(height * 0.6)
         
         for i, option in enumerate(self.options):
             btn = Button(width, height)
@@ -34,11 +36,12 @@ class Dropdown(Button):
 
         if self.is_expanded:
             for i, option in enumerate(self.options):
-                opt_rect = pygame.Rect(self.position.x, self.position.y + (i + 1) * self.height, self.width, self.height)
+                y_offset = self.height if i == 0 else self.height + i * self.option_height
+                opt_rect = pygame.Rect(self.position.x, self.position.y + y_offset, self.width, self.option_height)
                 pygame.draw.rect(screen, (50, 50, 50), opt_rect)
                 pygame.draw.rect(screen, (100, 100, 100), opt_rect, 1)
                 
-                opt_text = self.font.render(option, True, (255, 255, 255))
+                opt_text = self.option_font.render(option, True, (255, 255, 255))
                 opt_text_rect = opt_text.get_rect(center=opt_rect.center)
                 screen.blit(opt_text, opt_text_rect)
 
@@ -53,7 +56,8 @@ class Dropdown(Button):
                     self.isPressed = True
                 elif self.is_expanded:
                     for i in range(len(self.options)):
-                        opt_rect = pygame.Rect(self.position.x, self.position.y + (i + 1) * self.height, self.width, self.height)
+                        y_offset = self.height if i == 0 else self.height + i * self.option_height
+                        opt_rect = pygame.Rect(self.position.x, self.position.y + y_offset, self.width, self.option_height)
                         if opt_rect.collidepoint(mousePos):
                             self.selected_index = i
                             self.is_expanded = False

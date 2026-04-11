@@ -1,0 +1,82 @@
+Algorithm,Board Size,Difficulty,Run,Success,Time (s),Nodes Visited
+BFS,10,Easy,1,True,0.00066,200
+BFS,10,Easy,2,True,0.00062,200
+BFS,10,Easy,3,True,0.00062,200
+DFS,10,Easy,1,True,0.005,1321
+DFS,10,Easy,2,True,0.00398,1321
+DFS,10,Easy,3,True,0.00414,1321
+UCS,10,Easy,1,True,0.00073,201
+UCS,10,Easy,2,True,0.00072,201
+UCS,10,Easy,3,True,0.00066,201
+A* (Hamming),10,Easy,1,True,0.00092,196
+A* (Hamming),10,Easy,2,True,0.00096,196
+A* (Hamming),10,Easy,3,True,0.00094,196
+A* (Manhattan),10,Easy,1,True,0.00049,74
+A* (Manhattan),10,Easy,2,True,0.0005,74
+A* (Manhattan),10,Easy,3,True,0.0005,74
+WA* (Hamming),10,Easy,1,True,0.0012,238
+WA* (Hamming),10,Easy,2,True,0.00112,238
+WA* (Hamming),10,Easy,3,True,0.00109,238
+WA* (Manhattan),10,Easy,1,True,0.00053,80
+WA* (Manhattan),10,Easy,2,True,0.00053,80
+WA* (Manhattan),10,Easy,3,True,0.00054,80
+Greedy (Hamming),10,Easy,1,True,16.5835,1990459
+Greedy (Hamming),10,Easy,2,True,16.46041,1990459
+Greedy (Hamming),10,Easy,3,True,16.16855,1990459
+Greedy (Manhattan),10,Easy,1,True,0.0017,255
+Greedy (Manhattan),10,Easy,2,True,0.00165,255
+Greedy (Manhattan),10,Easy,3,True,0.00165,255
+BFS,10,Medium,1,True,6.36079,1496802
+BFS,10,Medium,2,True,6.44047,1496802
+BFS,10,Medium,3,True,6.33195,1496802
+DFS,10,Medium,1,True,6.0048,1495673
+DFS,10,Medium,2,True,6.64427,1495673
+DFS,10,Medium,3,True,6.39023,1495673
+UCS,10,Medium,1,True,8.84339,1496803
+UCS,10,Medium,2,True,8.52484,1496803
+UCS,10,Medium,3,True,8.07381,1496803
+A* (Hamming),10,Medium,1,True,8.38718,1133779
+A* (Hamming),10,Medium,2,True,8.05673,1133779
+A* (Hamming),10,Medium,3,True,8.15322,1133779
+A* (Manhattan),10,Medium,1,True,5.16427,593949
+A* (Manhattan),10,Medium,2,True,4.84171,593949
+A* (Manhattan),10,Medium,3,True,4.75259,593949
+WA* (Hamming),10,Medium,1,True,8.40328,1149310
+WA* (Hamming),10,Medium,2,True,8.6371,1149310
+WA* (Hamming),10,Medium,3,True,8.74711,1149310
+WA* (Manhattan),10,Medium,1,True,12.37594,1485252
+WA* (Manhattan),10,Medium,2,True,13.96861,1485252
+WA* (Manhattan),10,Medium,3,True,13.08784,1485252
+Greedy (Hamming),10,Medium,1,True,16.41117,2047688
+Greedy (Hamming),10,Medium,2,True,17.99096,2047688
+Greedy (Hamming),10,Medium,3,True,17.04941,2047688
+Greedy (Manhattan),10,Medium,1,True,6.02467,732931
+Greedy (Manhattan),10,Medium,2,True,6.5847,732931
+Greedy (Manhattan),10,Medium,3,True,6.48952,732931
+BFS,5,Hard,1,True,0.00026,77
+BFS,5,Hard,2,True,0.00023,77
+BFS,5,Hard,3,True,0.00023,77
+DFS,5,Hard,1,True,0.00016,51
+DFS,5,Hard,2,True,0.00016,51
+DFS,5,Hard,3,True,0.00016,51
+UCS,5,Hard,1,True,0.00026,78
+UCS,5,Hard,2,True,0.00025,78
+UCS,5,Hard,3,True,0.00025,78
+A* (Hamming),5,Hard,1,True,0.00025,65
+A* (Hamming),5,Hard,2,True,0.00025,65
+A* (Hamming),5,Hard,3,True,0.00025,65
+A* (Manhattan),5,Hard,1,True,0.00016,31
+A* (Manhattan),5,Hard,2,True,0.00016,31
+A* (Manhattan),5,Hard,3,True,0.00016,31
+WA* (Hamming),5,Hard,1,True,0.0003,77
+WA* (Hamming),5,Hard,2,True,0.00029,77
+WA* (Hamming),5,Hard,3,True,0.00029,77
+WA* (Manhattan),5,Hard,1,True,0.00016,31
+WA* (Manhattan),5,Hard,2,True,0.00016,31
+WA* (Manhattan),5,Hard,3,True,0.00016,31
+Greedy (Hamming),5,Hard,1,True,0.00033,76
+Greedy (Hamming),5,Hard,2,True,0.00033,76
+Greedy (Hamming),5,Hard,3,True,0.00034,76
+Greedy (Manhattan),5,Hard,1,True,0.0003,55
+Greedy (Manhattan),5,Hard,2,True,0.00029,55
+Greedy (Manhattan),5,Hard,3,True,0.0003,55

@@ -337,11 +337,12 @@ class GreedySearch:
 
 def update_board(board,current_node_state):
     board.set_state(current_node_state)
-    screen = pygame.display.get_surface()
-    if screen:
-        board.display(screen)
-        pygame.display.flip()
-    pygame.event.pump()
+    if pygame.display.get_init():
+        screen = pygame.display.get_surface()
+        if screen:
+            board.display(screen)
+            pygame.display.flip()
+        pygame.event.pump()
 
 def r_path(current_node):
     path = []

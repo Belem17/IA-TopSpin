@@ -1,4 +1,4 @@
-from Controller.Algorithms import DFS, BFS, WeightedAStar, AStar, iterativeDeepening, UniformCostSearch
+from Controller.Algorithms import DFS, BFS, WeightedAStar, AStar, iterativeDeepening, UniformCostSearch,GreedySearch
 from Controller.Heuristics import hamming_distance, manhattan_distance
 from Model.TextButton import TextButton
 from GameLogic.Operators import BoardState
@@ -34,6 +34,10 @@ class SolveButton(TextButton):
         elif algorithm_name=="Iterative Deepening":
             max_depth = int(board.maxDepth_dropdown.get_selected_option())
             search_alg = iterativeDeepening(start_node, goal, board)
+        elif algorithm_name=="Best First Choice(Hamming)":
+            search_alg=GreedySearch(start_node,goal,board,hamming_distance)
+        elif algorithm_name=="Best First Choice(Manhattan)":
+            search_alg=GreedySearch(start_node,goal,board,manhattan_distance)
         else:
             print(f"Algorithm {algorithm_name} not implemented.")
             return

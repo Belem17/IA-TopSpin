@@ -4,6 +4,7 @@ from collections import deque
 from GameLogic.Tree import Node
 from GameLogic.Operators import apply_left_move, apply_right_move, apply_slide_move
 from Controller.Heuristics import hamming_distance, manhattan_distance
+import heapq
 
 class BFS:
     def __init__(self, start_node: Node, goal_state, board=None):
@@ -360,3 +361,56 @@ class iterativeDeepening:
             if (self.DLS(self.start_node, self.goal_state, i)):
                 return True
         return False
+class GreedySearch:
+    def __init__(self, start_node, goal_state, board, heuristic_func):
+        self.start_node = start_node
+        self.goal_state = goal_state
+        self.board = board
+        self.heuristic = heuristic_func
+        self.path = []
+        self.k = board.slide.k if board else 4
+
+    def search(self):
+        priority_queue = []
+        start_h = self.heuristic(self.start_node.state,self.goal_state)
+        heapq.heappush(priority_queue, (start_h, self.start_node))
+
+        visited = set()
+
+        while priority_queue:
+            current_h, current_node = heapq.heappop(priority_queue)
+            self.board.set_state(current_node.state)
+            screen = pygame.display.get_surface()
+            if screen:
+                self.board.display(screen)
+                pygame.display.flip()
+            pygame.event.pump()
+            if current_node.state == self.goal_state:
+                print("Goal state found!")
+                path = []
+                temp_node = current_node
+                while temp_node is not None:
+                    path.append(temp_node.state)
+                    temp_node = temp_node.parent
+                self.path = path[::-1]
+                return True
+            if current_node.state in visited:
+                continue
+            
+            visited.add(current_node.state)
+
+            moves = [
+                apply_slide_move(current_node.state, self.k),
+                apply_right_move(current_node.state),
+                apply_left_move(current_node.state)
+            ]
+
+            for next_state in moves:
+                if next_state and next_state not in visited:
+                    child_node = Node(next_state)
+                    child_node.h = self.heuristic(next_state,self.goal_state)
+                    heapq.heappush(priority_queue, (child_node.h, child_node))
+        
+        return False
+
+        

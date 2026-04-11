@@ -127,8 +127,22 @@ class Board:
         self.rightarrow.display(screen)
         self.mix.display(screen)
         self.solve_button.display(screen)
+
+        label_font = pygame.font.SysFont("Arial", 16, bold=True)
+        label_color = (200, 200, 200)
+
+        algorithm_label = label_font.render("ALGORITHM", True, label_color)
+        algorithm_label_rect = algorithm_label.get_rect(center=(self.algorithm_dropdown.position.x + self.algorithm_dropdown.width // 2, 
+                                                     self.algorithm_dropdown.position.y - 15))
+        screen.blit(algorithm_label, algorithm_label_rect)
         self.algorithm_dropdown.display(screen)
-        self.maxDepth_dropdown.display(screen)
+
+        if self.algorithm_dropdown.get_selected_option() == "Iterative Deepening":
+            max_depth_label = label_font.render("MAX DEPTH", True, label_color)
+            max_depth_label_rect = max_depth_label.get_rect(center=(self.maxDepth_dropdown.position.x + self.maxDepth_dropdown.width // 2, 
+                                                           self.maxDepth_dropdown.position.y - 15))
+            screen.blit(max_depth_label, max_depth_label_rect)
+            self.maxDepth_dropdown.display(screen)
         for i, (offset_x, offset_y) in zip(self.tiles, self.slots_offsets):
             actual_x = self.position.x + offset_x
             actual_y = self.position.y + offset_y
@@ -169,7 +183,8 @@ class Board:
         self.mix.process(self)
         self.solve_button.process(self)
         self.algorithm_dropdown.process(self)
-        self.maxDepth_dropdown.process(self)
+        if self.algorithm_dropdown.get_selected_option() == "Iterative Deepening":
+            self.maxDepth_dropdown.process(self)
         
         if self._state == BoardState.goal_state(self.n_pieces):
             self.is_won = True
@@ -193,17 +208,18 @@ class Board:
         self.slide.position.x = cx - self.slide.width / 2
         self.slide.position.y = cy - self.R - self.slide.height // 2
         
-        self.mix.position.x = cx - self.mix.width // 2 - 300
-        self.mix.position.y = cy + self.R + 50
+        self.mix.position.x = cx - self.mix.width // 2 - 240
+        self.mix.position.y = cy + self.R + 80
         
-        self.algorithm_dropdown.position.x = cx - self.algorithm_dropdown.width // 2 -50
-        self.algorithm_dropdown.position.y = cy + self.R + 50
+        self.algorithm_dropdown.position.x = cx - self.algorithm_dropdown.width // 2 
+        self.algorithm_dropdown.position.y = cy + self.R + 80
 
-        self.maxDepth_dropdown.position.x = cx - self.maxDepth_dropdown.width // 2 + 400
-        self.maxDepth_dropdown.position.y = cy + self.R + 50
+        if self.algorithm_dropdown.get_selected_option() == "Iterative Deepening":
+            self.maxDepth_dropdown.position.x = cx - self.maxDepth_dropdown.width // 2 + 400
+            self.maxDepth_dropdown.position.y = cy + self.R + 80
         
-        self.solve_button.position.x = cx + self.solve_button.width // 2 + 150
-        self.solve_button.position.y = cy + self.R + 50
+        self.solve_button.position.x = cx + self.solve_button.width // 2 + 140
+        self.solve_button.position.y = cy + self.R + 80
 
     def reset(self):
         self.solution_path = []

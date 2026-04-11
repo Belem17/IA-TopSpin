@@ -30,7 +30,7 @@ class Board:
         self.slide = Slide(self.L, 40)
         self.mix = Mix(100, 40)
         
-        self.algorithm_dropdown = Dropdown(["BFS", "DFS", "UCS", "A* (Hamming)", "A* (Manhattan)", "WA* (Hamming)", "WA* (Manhattan)", "Iterative Deepening","Best First Choice(Hamming)","Best First Choice(Manhattan)"], 250, 40)
+        self.algorithm_dropdown = Dropdown(["BFS", "DFS", "UCS", "A* (Hamming)", "A* (Manhattan)", "WA* (Hamming)", "WA* (Manhattan)", "Iterative Deepening","Best First Choice(Hamming)","Best First Choice(Manhattan)"], 350, 40)
         self.maxDepth_dropdown=Dropdown(["5","10","15","20","25","35"],80,40)
         self.solve_button = SolveButton(100, 40)
         
@@ -193,16 +193,16 @@ class Board:
         self.slide.position.x = cx - self.slide.width / 2
         self.slide.position.y = cy - self.R - self.slide.height // 2
         
-        self.mix.position.x = cx - self.mix.width // 2 - 180
+        self.mix.position.x = cx - self.mix.width // 2 - 300
         self.mix.position.y = cy + self.R + 50
         
-        self.algorithm_dropdown.position.x = cx - self.algorithm_dropdown.width // 2
+        self.algorithm_dropdown.position.x = cx - self.algorithm_dropdown.width // 2 -50
         self.algorithm_dropdown.position.y = cy + self.R + 50
 
-        self.maxDepth_dropdown.position.x = cx - self.maxDepth_dropdown.width // 2 + 300
+        self.maxDepth_dropdown.position.x = cx - self.maxDepth_dropdown.width // 2 + 400
         self.maxDepth_dropdown.position.y = cy + self.R + 50
         
-        self.solve_button.position.x = cx + self.solve_button.width // 2 + 80
+        self.solve_button.position.x = cx + self.solve_button.width // 2 + 150
         self.solve_button.position.y = cy + self.R + 50
 
     def reset(self):

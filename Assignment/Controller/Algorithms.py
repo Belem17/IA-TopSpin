@@ -25,21 +25,10 @@ class BFS:
             if len(self.visited) % 1000 == 0 and len(self.visited) > 0:
                 print(f"Visited {len(self.visited)} states...")
                 if self.board is not None:
-                    self.board.set_state(current_node.state)
-                    screen = pygame.display.get_surface()
-                    if screen:
-                        self.board.display(screen)
-                        pygame.display.flip()
-                    pygame.event.pump()
+                    update_board(self.board,current_node.state)
             
             if current_node.state == self.goal_state:
-                print("Goal state found!")
-                path = []
-                temp_node = current_node
-                while temp_node is not None:
-                    path.append(temp_node.state)
-                    temp_node = temp_node.parent
-                self.path = path[::-1]
+                self.path = r_path(current_node)
                 return True
 
             if current_node.state in self.visited:
@@ -80,21 +69,10 @@ class DFS:
             if len(self.visited) % 1000 == 0 and len(self.visited) > 0:
                 print(f"Visited {len(self.visited)} states...")
                 if self.board is not None:
-                    self.board.set_state(current_node.state)
-                    screen = pygame.display.get_surface()
-                    if screen:
-                        self.board.display(screen)
-                        pygame.display.flip()
-                    pygame.event.pump()
+                    update_board(self.board,current_node.state)
             
             if current_node.state == self.goal_state:
-                print("Goal state found!")
-                path = []
-                temp_node = current_node
-                while temp_node is not None:
-                    path.append(temp_node.state)
-                    temp_node = temp_node.parent
-                self.path = path[::-1]
+                self.path = r_path(current_node)
                 return True
 
             if current_node.state in self.visited:
@@ -145,21 +123,10 @@ class AStar:
             if expanded_nodes % 1000 == 0:
                 print(f"Explored {expanded_nodes} states...")
                 if self.board is not None:
-                    self.board.set_state(current_node.state)
-                    screen = pygame.display.get_surface()
-                    if screen:
-                        self.board.display(screen)
-                        pygame.display.flip()
-                    pygame.event.pump()
+                    update_board(self.board,current_node.state)
 
             if current_node.state == self.goal_state:
-                print("Goal state found!")
-                path = []
-                temp_node = current_node
-                while temp_node is not None:
-                    path.append(temp_node.state)
-                    temp_node = temp_node.parent
-                self.path = path[::-1]
+                self.path = r_path(current_node)
                 return True
 
             children_states = [
@@ -214,21 +181,10 @@ class WeightedAStar:
             if len(self.visited) % 1000 == 0:
                 print(f"Explored {len(self.visited)} states...")
                 if self.board is not None:
-                    self.board.set_state(current_node.state)
-                    screen = pygame.display.get_surface()
-                    if screen:
-                        self.board.display(screen)
-                        pygame.display.flip()
-                    pygame.event.pump()
+                    update_board(self.board,current_node.state)
 
             if current_node.state == self.goal_state:
-                print("Goal state found!")
-                path = []
-                temp_node = current_node
-                while temp_node is not None:
-                    path.append(temp_node.state)
-                    temp_node = temp_node.parent
-                self.path = path[::-1]
+                self.path = r_path(current_node)
                 return True
 
             children_states = [
@@ -281,21 +237,10 @@ class UniformCostSearch:
             if expanded_nodes % 1000 == 0:
                 print(f"Explored {expanded_nodes} states...")
                 if self.board is not None:
-                    self.board.set_state(current_node.state)
-                    screen = pygame.display.get_surface()
-                    if screen:
-                        self.board.display(screen)
-                        pygame.display.flip()
-                    pygame.event.pump()
+                    update_board(self.board,current_node.state)
 
             if current_node.state == self.goal_state:
-                print("Goal state found!")
-                path = []
-                temp_node = current_node
-                while temp_node is not None:
-                    path.append(temp_node.state)
-                    temp_node = temp_node.parent
-                self.path = path[::-1]
+                self.path = r_path(current_node)
                 return True
 
             children_states = [
@@ -327,20 +272,9 @@ class iterativeDeepening:
         self.k = board.slide.k if board else 4
 
     def  DLS(self,current_node,target,maxDepth):
-        self.board.set_state(current_node.state)
-        screen = pygame.display.get_surface()
-        if screen:
-            self.board.display(screen)
-            pygame.display.flip()
-        pygame.event.pump()
+        update_board(self.board,current_node.state)
         if(current_node.state==target):
-            print("Goal state found!")
-            path = []
-            temp_node = current_node
-            while temp_node is not None:
-                path.append(temp_node.state)
-                temp_node = temp_node.parent
-            self.path = path[::-1]
+            self.path = r_path(current_node)
             return True
         if(maxDepth<=0):
             return False
@@ -379,20 +313,9 @@ class GreedySearch:
 
         while priority_queue:
             current_h, current_node = heapq.heappop(priority_queue)
-            self.board.set_state(current_node.state)
-            screen = pygame.display.get_surface()
-            if screen:
-                self.board.display(screen)
-                pygame.display.flip()
-            pygame.event.pump()
-            if current_node.state == self.goal_state:
-                print("Goal state found!")
-                path = []
-                temp_node = current_node
-                while temp_node is not None:
-                    path.append(temp_node.state)
-                    temp_node = temp_node.parent
-                self.path = path[::-1]
+            update_board(self.board,current_node.state)
+            if current_node.state == self.goal_state: 
+                self.path = r_path(current_node)
                 return True
             if current_node.state in visited:
                 continue
@@ -413,4 +336,20 @@ class GreedySearch:
         
         return False
 
-        
+
+def update_board(board,current_node_state):
+    board.set_state(current_node_state)
+    screen = pygame.display.get_surface()
+    if screen:
+        board.display(screen)
+        pygame.display.flip()
+    pygame.event.pump()
+
+def r_path(current_node):
+    print("Goal state found!")
+    path = []
+    temp_node = current_node
+    while temp_node is not None:
+        path.append(temp_node.state)
+        temp_node = temp_node.parent
+    return path[::-1]

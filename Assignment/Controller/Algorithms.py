@@ -16,6 +16,7 @@ class BFS:
         self.k = board.slide.k if board else 4
 
     def search(self):
+        # Using a deque for O(1) popleft to ensure we explore levels in order (shortest path first)
         queue = deque([self.start_node])
         
         while queue:
@@ -30,6 +31,8 @@ class BFS:
                 
             self.visited.add(current_node.state)
 
+            # Visually updating the board every 1000 states so the user can see progress 
+            # without significantly slowing down the search
             if len(self.visited) % 1000 == 0:
                 if self.board is not None:
                     update_board(self.board,current_node.state)

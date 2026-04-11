@@ -16,7 +16,8 @@ def apply_right_move(state: BoardState):
 
 def apply_slide_move(state: BoardState, k: int):
     tiles: list[str] = state.copy_to_list()
-    # The slide always affects pieces at index 2 to 2+k
+    # The slide always affects pieces at index 2 to 2+k 
+    # as these tiles are visually positioned inside the "flip" zone
     if k >= 2 and k <= len(tiles):
         tiles[2 : 2 + k] = reversed(tiles[2 : 2 + k])
         return BoardState.from_list(tiles)

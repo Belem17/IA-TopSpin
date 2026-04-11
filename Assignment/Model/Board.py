@@ -41,6 +41,8 @@ class Board:
         self.set_n_pieces(self.n_pieces)
 
     def generate_slots(self):
+        # We map pieces onto a 1D perimeter and then project them to 2D 
+        # coordinates to keep them evenly spaced along the stadium-shaped track
         perimeter = 2 * self.L + 2 * math.pi * self.R
         spacing = perimeter / self.n_pieces
         

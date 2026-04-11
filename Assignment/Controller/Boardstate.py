@@ -2,6 +2,7 @@ class BoardState:
     def __init__(self, tiles):
         self.tiles = tuple(tiles) if hasattr(tiles, "__iter__") else tiles
 
+    # Essential for set-based visit tracking and hash map lookups in search algorithms
     def __eq__(self, other):
         if isinstance(other, BoardState):
             return self.tiles == other.tiles

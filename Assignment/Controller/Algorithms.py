@@ -1,10 +1,10 @@
 import pygame
 import heapq
+import time
 from collections import deque
 from GameLogic.Tree import Node
 from GameLogic.Operators import apply_left_move, apply_right_move, apply_slide_move
 from Controller.Heuristics import hamming_distance, manhattan_distance
-import heapq
 
 class BFS:
     def __init__(self, start_node: Node, goal_state, board=None):
@@ -17,24 +17,22 @@ class BFS:
 
     def search(self):
         queue = deque([self.start_node])
-        print(f"Starting BFS search (k={self.k})...")
         
         while queue:
             current_node = queue.popleft()
             
-            if len(self.visited) % 1000 == 0 and len(self.visited) > 0:
-                print(f"Visited {len(self.visited)} states...")
-                if self.board is not None:
-                    update_board(self.board,current_node.state)
-            
             if current_node.state == self.goal_state:
                 self.path = r_path(current_node)
-                return True
+                return True, len(self.visited)
 
             if current_node.state in self.visited:
                 continue
                 
             self.visited.add(current_node.state)
+
+            if len(self.visited) % 1000 == 0:
+                if self.board is not None:
+                    update_board(self.board,current_node.state)
 
             children = [
                 Node(apply_slide_move(current_node.state, self.k)),
@@ -47,8 +45,7 @@ class BFS:
                     child_node.parent = current_node
                     queue.append(child_node)
 
-        print("BFS search finished without finding a solution.")
-        return False
+        return False, len(self.visited)
 
 class DFS:
     def __init__(self, start_node: Node, goal_state, board=None):
@@ -61,24 +58,22 @@ class DFS:
 
     def search(self):
         stack = [self.start_node]
-        print(f"Starting DFS search (k={self.k})...")
         
         while stack:
             current_node = stack.pop()
             
-            if len(self.visited) % 1000 == 0 and len(self.visited) > 0:
-                print(f"Visited {len(self.visited)} states...")
-                if self.board is not None:
-                    update_board(self.board,current_node.state)
-            
             if current_node.state == self.goal_state:
                 self.path = r_path(current_node)
-                return True
+                return True, len(self.visited)
 
             if current_node.state in self.visited:
                 continue
                 
             self.visited.add(current_node.state)
+
+            if len(self.visited) % 1000 == 0:
+                if self.board is not None:
+                    update_board(self.board,current_node.state)
 
             children = [
                 Node(apply_slide_move(current_node.state, self.k)),
@@ -91,8 +86,7 @@ class DFS:
                     child_node.parent = current_node
                     stack.append(child_node)
 
-        print("DFS search finished without finding a solution.")
-        return False
+        return False, len(self.visited)
 
 class AStar:
     def __init__(self, start_node: Node, goal_state, heuristic_func, board=None):
@@ -114,20 +108,18 @@ class AStar:
         
         counter = 1
         expanded_nodes = 0
-        print(f"Starting A* search (k={self.k})...")
         
         while pq:
             _, _, current_node = heapq.heappop(pq)
             expanded_nodes += 1
             
             if expanded_nodes % 1000 == 0:
-                print(f"Explored {expanded_nodes} states...")
                 if self.board is not None:
                     update_board(self.board,current_node.state)
 
             if current_node.state == self.goal_state:
                 self.path = r_path(current_node)
-                return True
+                return True, expanded_nodes
 
             children_states = [
                 apply_slide_move(current_node.state, self.k),
@@ -150,8 +142,7 @@ class AStar:
                     heapq.heappush(pq, (f, counter, child_node))
                     counter += 1
 
-        print("A* search finished without finding a solution.")
-        return False
+        return False, expanded_nodes
 
 class WeightedAStar:
     def __init__(self, start_node: Node, goal_state, heuristic_func, weight=1.5, board=None):
@@ -173,19 +164,19 @@ class WeightedAStar:
         self.visited[self.start_node.state] = 0
         
         counter = 1
-        print(f"Starting Weighted A* search (weight={self.weight}, k={self.k})...")
+        expanded_nodes = 0
         
         while pq:
             _, _, current_node = heapq.heappop(pq)
+            expanded_nodes += 1
             
-            if len(self.visited) % 1000 == 0:
-                print(f"Explored {len(self.visited)} states...")
+            if expanded_nodes % 1000 == 0:
                 if self.board is not None:
                     update_board(self.board,current_node.state)
 
             if current_node.state == self.goal_state:
                 self.path = r_path(current_node)
-                return True
+                return True, expanded_nodes
 
             children_states = [
                 apply_slide_move(current_node.state, self.k),
@@ -208,8 +199,7 @@ class WeightedAStar:
                     heapq.heappush(pq, (f, counter, child_node))
                     counter += 1
 
-        print("Weighted A* search finished without finding a solution.")
-        return False
+        return False, expanded_nodes
 
 class UniformCostSearch:
     def __init__(self, start_node: Node, goal_state, board=None):
@@ -228,20 +218,18 @@ class UniformCostSearch:
         
         counter = 1
         expanded_nodes = 0
-        print(f"Starting Uniform Cost Search (k={self.k})...")
         
         while pq:
             _, _, current_node = heapq.heappop(pq)
             expanded_nodes += 1
             
             if expanded_nodes % 1000 == 0:
-                print(f"Explored {expanded_nodes} states...")
                 if self.board is not None:
                     update_board(self.board,current_node.state)
 
             if current_node.state == self.goal_state:
                 self.path = r_path(current_node)
-                return True
+                return True, expanded_nodes
 
             children_states = [
                 apply_slide_move(current_node.state, self.k),
@@ -260,8 +248,7 @@ class UniformCostSearch:
                     heapq.heappush(pq, (new_g, counter, child_node))
                     counter += 1
 
-        print("Uniform Cost Search finished without finding a solution.")
-        return False
+        return False, expanded_nodes
 
 class iterativeDeepening:
     def __init__(self,start_node,goal_state,board):
@@ -270,9 +257,13 @@ class iterativeDeepening:
         self.board=board
         self.path = []
         self.k = board.slide.k if board else 4
+        self.explored_nodes = 0
 
     def  DLS(self,current_node,target,maxDepth):
-        update_board(self.board,current_node.state)
+        self.explored_nodes += 1
+        if self.explored_nodes % 1000 == 0:
+            update_board(self.board,current_node.state)
+        
         if(current_node.state==target):
             self.path = r_path(current_node)
             return True
@@ -291,10 +282,11 @@ class iterativeDeepening:
         return False
     
     def search(self, maxDepth):
+        self.explored_nodes = 0
         for i in range(maxDepth+1):
             if (self.DLS(self.start_node, self.goal_state, i)):
-                return True
-        return False
+                return True, self.explored_nodes
+        return False, self.explored_nodes
 class GreedySearch:
     def __init__(self, start_node, goal_state, board, heuristic_func):
         self.start_node = start_node
@@ -313,14 +305,17 @@ class GreedySearch:
 
         while priority_queue:
             current_h, current_node = heapq.heappop(priority_queue)
-            update_board(self.board,current_node.state)
+            
             if current_node.state == self.goal_state: 
                 self.path = r_path(current_node)
-                return True
+                return True, len(visited)
             if current_node.state in visited:
                 continue
             
             visited.add(current_node.state)
+            
+            if len(visited) % 1000 == 0:
+                update_board(self.board,current_node.state)
 
             moves = [
                 apply_slide_move(current_node.state, self.k),
@@ -334,7 +329,7 @@ class GreedySearch:
                     child_node.h = self.heuristic(next_state,self.goal_state)
                     heapq.heappush(priority_queue, (child_node.h, child_node))
         
-        return False
+        return False, len(visited)
 
 
 def update_board(board,current_node_state):
@@ -346,7 +341,6 @@ def update_board(board,current_node_state):
     pygame.event.pump()
 
 def r_path(current_node):
-    print("Goal state found!")
     path = []
     temp_node = current_node
     while temp_node is not None:

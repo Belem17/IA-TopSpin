@@ -1,3 +1,4 @@
+import time
 from Controller.Algorithms import DFS, BFS, WeightedAStar, AStar, iterativeDeepening, UniformCostSearch,GreedySearch
 from Controller.Heuristics import hamming_distance, manhattan_distance
 from Model.TextButton import TextButton
@@ -16,6 +17,10 @@ class SolveButton(TextButton):
         goal = BoardState.goal_state(board.n_pieces)
         
         algorithm_name = board.algorithm_dropdown.get_selected_option()
+        board_str = " ".join(board.tiles)
+        print(f"Started searching for board '{board_str}' using {algorithm_name} algorithm...")
+        
+        start_time = time.time()
         
         if algorithm_name == "BFS":
             search_alg = BFS(start_node, goal, board=board)
@@ -43,14 +48,17 @@ class SolveButton(TextButton):
             return
 
         if algorithm_name == "Iterative Deepening":
-            if search_alg.search(max_depth):
-                board.solution_path = search_alg.path
-                board.last_update_time = 0
-            else:
-                print(f"{algorithm_name}: No path found.")
+            success, explored_count = search_alg.search(max_depth)
         else:
-            if search_alg.search():
-                board.solution_path = search_alg.path
-                board.last_update_time = 0
-            else:
-                print(f"{algorithm_name}: No path found.")
+            success, explored_count = search_alg.search()
+            
+        end_time = time.time()
+        duration = end_time - start_time
+
+        if success:
+            print(f"Solution found! Explored {explored_count} states.")
+            print(f"Final time: {duration:.5f} seconds.")
+            board.solution_path = search_alg.path
+            board.last_update_time = 0
+        else:
+            print(f"{algorithm_name}: No path found. Explored {explored_count} states in {duration:.5f} seconds.")

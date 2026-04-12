@@ -71,6 +71,7 @@ class SolveButton(TextButton):
 
         if success:
             print(f"Solution found! Explored {explored_count} states.")
+            print(f"Number of steps: {len(search_alg.path) - 1}")
             print(f"Final time: {duration:.5f} seconds.")
             board.solution_path = search_alg.path
             board.last_update_time = 0

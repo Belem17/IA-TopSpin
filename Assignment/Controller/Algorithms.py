@@ -287,7 +287,9 @@ class iterativeDeepening:
             apply_left_move(current_node.state),
         ]
         for i in children_states:
-            if self.DLS(Node(i), target, maxDepth - 1):
+            child = Node(i)
+            child.parent = current_node
+            if self.DLS(child, target, maxDepth - 1):
                 return True
 
         return False
@@ -339,6 +341,7 @@ class GreedySearch:
             for next_state in moves:
                 if next_state and next_state not in visited:
                     child_node = Node(next_state)
+                    child_node.parent = current_node
                     child_node.h = self.heuristic(next_state, self.goal_state)
                     heapq.heappush(priority_queue, (child_node.h, child_node))
 

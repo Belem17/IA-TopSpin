@@ -5,6 +5,7 @@ from Model.Arrows import Arrows
 from Model.Slide import Slide
 from Model.Mix import Mix
 from Model.Solve import SolveButton
+from Model.Hint import HintButton
 from Model.Dropdown import Dropdown
 from GameLogic.Operators import BoardState, setDifficulty
 
@@ -48,8 +49,12 @@ class Board:
         )
         self.maxDepth_dropdown = Dropdown(["5", "10", "15", "20", "25", "35"], 80, 40)
         self.solve_button = SolveButton(100, 40)
+        self.hint_button = HintButton(100, 40)
 
         self.solution_path = []
+        self.hint_path = []
+        self.hint_move = None
+        self.is_calculating_hint = False
         self.last_update_time = 0
         self.is_won = False
 
@@ -118,6 +123,7 @@ class Board:
 
     @tiles.setter
     def tiles(self, value):
+        self.hint_move = None
         if isinstance(value, list):
             self._state = BoardState.from_list(value)
         else:
@@ -189,6 +195,20 @@ class Board:
         self.rightarrow.display(screen)
         self.mix.display(screen)
         self.solve_button.display(screen)
+        self.hint_button.display(screen)
+
+        if self.hint_move == "left":
+            pygame.draw.rect(
+                screen, (0, 255, 0), self.leftarrow.buttonRect, 3, border_radius=5
+            )
+        elif self.hint_move == "right":
+            pygame.draw.rect(
+                screen, (0, 255, 0), self.rightarrow.buttonRect, 3, border_radius=5
+            )
+        elif self.hint_move == "slide":
+            pygame.draw.rect(
+                screen, (0, 255, 0), self.slide.buttonRect, 3, border_radius=10
+            )
 
         label_font = pygame.font.SysFont("Arial", 16, bold=True)
         label_color = (200, 200, 200)
@@ -247,6 +267,17 @@ class Board:
             screen.blit(overlay, (0, 0))
             screen.blit(win_text, win_rect)
 
+        if self.is_calculating_hint:
+            calc_font = pygame.font.SysFont("Arial", 20, bold=True)
+            calc_text = calc_font.render("Calculating best move...", True, (200, 200, 200))
+            calc_rect = calc_text.get_rect(
+                center=(
+                    self.hint_button.position.x - 130,
+                    self.hint_button.position.y + self.hint_button.height // 2,
+                )
+            )
+            screen.blit(calc_text, calc_rect)
+
     def process(self):
         if self.is_won:
             return
@@ -268,6 +299,7 @@ class Board:
         self.slide.process(self)
         self.mix.process(self)
         self.solve_button.process(self)
+        self.hint_button.process(self)
         self.algorithm_dropdown.process(self)
         if self.algorithm_dropdown.get_selected_option() == "Iterative Deepening":
             self.maxDepth_dropdown.process(self)
@@ -309,8 +341,12 @@ class Board:
         self.solve_button.position.x = cx + self.solve_button.width // 2 + 140
         self.solve_button.position.y = cy + self.R + 80
 
+        self.hint_button.position.x = cx + self.hint_button.width // 2 + 140
+        self.hint_button.position.y = cy + self.R + 140
+
     def reset(self):
         self.solution_path = []
+        self.hint_move = None
         self.is_won = False
         self.last_update_time = 0
 
@@ -318,6 +354,7 @@ class Board:
         return self._state
 
     def set_state(self, state):
+        self.hint_move = None
         if isinstance(state, BoardState):
             self._state = state
         else:

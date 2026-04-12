@@ -15,6 +15,7 @@ class Slide(Button):
 
     def display(self, screen):
         self.buttonRect.topleft = (self.position.x, self.position.y)
+        self.buttonRect.size = (self.width, self.height)
 
         s = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
         pygame.draw.rect(

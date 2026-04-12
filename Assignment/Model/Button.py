@@ -16,6 +16,7 @@ class Button:
     def process(self, board):
         mousePos = pygame.mouse.get_pos()
         self.buttonRect.topleft = (self.position.x, self.position.y)
+        self.buttonRect.size = (self.width, self.height)
         if self.buttonRect.collidepoint(mousePos):
             if pygame.mouse.get_pressed(num_buttons=3)[0]:
                 if not self.isPressed:

@@ -13,7 +13,7 @@ The goal is to arrange the tiles in sequential order (1 to N).
 ## Prerequisites
 
 -   Python 3.x
--   Pygame
+-   Pygame-ce
 
 ## Installation
 
@@ -34,7 +34,7 @@ The goal is to arrange the tiles in sequential order (1 to N).
 
 3.  **Install dependencies:**
     ```bash
-    pip install pygame
+    pip install pygame-ce 
     ```
 
 ## Running the Program

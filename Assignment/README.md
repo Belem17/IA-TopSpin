@@ -70,6 +70,7 @@ The file should contain space-separated numbers (e.g., `1 3 2 4 5 6 7 8 9 10`). 
 -   **Algorithm Dropdown:** Select a search algorithm to solve the puzzle.
 -   **Max Depth Dropdown:** Set the maximum depth for depth-limited or iterative deepening searches.
 -   **Solve:** Execute the selected algorithm. Once a solution is found, the game will automatically animate the sequence of moves to reach the goal state.
+-   **Hint:** Highlights the best next move (Rotate Left, Rotate Right, or Slide) to solve the puzzle in the minimum number of steps. It calculates the full optimal path once and caches it for instant subsequent hints.
 -   Press **ESC** to return to the main menu or reset the board.
 
 ## Implemented Algorithms

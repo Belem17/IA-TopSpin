@@ -4,9 +4,7 @@ from Model.Board import Board
 from View.Menu import Menu
 from Controller.Boardstate import BoardState
 
-
 class Game:
-
     def __init__(self, initial_state_file=None):
         pygame.init()
         pygame.display.set_caption("Top Spin")
@@ -28,24 +26,19 @@ class Game:
         try:
             with open(filename, "r") as f:
                 content = f.read().strip()
-
             tiles = content.split()
             n_pieces = len(tiles)
             if n_pieces not in [5, 10, 15, 20]:
                 raise ValueError(
                     f"Board size {n_pieces} is not supported. Only 5, 10, 15, or 20 are supported."
                 )
-
             expected_numbers = [str(i) for i in range(1, n_pieces + 1)]
             if sorted(tiles) != sorted(expected_numbers):
                 raise ValueError(
                     f"Invalid board state. Tiles must be numbers 1 through {n_pieces} without duplicates."
                 )
-
             board = Board(n_pieces=n_pieces)
-
             board.tiles = tiles
-
             return board
         except Exception as e:
             print(f"Error loading board from file: {e}")
@@ -57,15 +50,10 @@ class Game:
 
     def start(self):
         while True:
+            self.screen = pygame.display.get_surface()
             self.width, self.height = self.screen.get_size()
+
             for event in pygame.event.get():
-                if event.type == pygame.VIDEORESIZE:
-                    width, height = event.size
-                    if width < 960:
-                        width = 960
-                    if height < 960:
-                        height = 960
-                    screen = pygame.display.set_mode((width, height), pygame.RESIZABLE)
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     return
@@ -96,6 +84,5 @@ if __name__ == "__main__":
     initial_state_file = None
     if len(sys.argv) > 1:
         initial_state_file = sys.argv[1]
-
     game = Game(initial_state_file)
     game.start()

@@ -11,7 +11,7 @@ st.header("Fraud Detection")
 
 st.subheader("Input the necessary info below")
 
-''')'''
+
 
 trans_amount=st.number_input('transaction Amount',min_value=1)
 hour_of_day=st.text_input('Hour of day',"Type here...")
@@ -30,9 +30,21 @@ store_type = st.selectbox(
 network_quality=st.selectbox("Network Quality:",['Poor','Pair','Good','Excellent'])
 velocity_score=st.selectbox("Network Velocity Score:",["Very Low","Low","Average","High","Very High"])
 
-question=pd.DataFrame({'transaction_amount':trans_amount, 'hour_of_day':hour_of_day, 'is_weekend':isweekend, 'num_items':num_items,
-       'customer_age':age, 'prev_transactions':numb_trans, 'distance_from_home':dist,
-       'device_type':device, 'network_quality':network_quality, 'is_first_transaction':is_first_transac, 'store_type':store_type,
-       'velocity_score':velocity_score})
+if st.button("Send Data"):
+    question = pd.DataFrame({
+        'transaction_amount': [trans_amount],
+        'hour_of_day': [hour_of_day],
+        'is_weekend': [isweekend],
+        'num_items': [num_items],
+        'customer_age': [age],
+        'prev_transactions': [numb_trans],
+        'distance_from_home': [dist],
+        'device_type': [device],
+        'network_quality': [network_quality],
+        'is_first_transaction': [is_first_transac],
+        'store_type': [store_type],
+        'velocity_score': [velocity_score]
+    })
+    st.write("Data submitted successfully!")
 
 

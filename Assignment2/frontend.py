@@ -1,8 +1,7 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
-
-
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OrdinalEncoder,OneHotEncoder,MinMaxScaler
 
 
 
@@ -47,15 +46,12 @@ with st.form("fraud_form"):
         "Distance from Home",
         min_value=1
     )
-
+    device_options=["Phone", "PC", "Bank", "ATM", "Not known"]
     device = st.selectbox(
         "Device Type:",
-        ["Phone", "PC", "Bank", "ATM", "Not known"]
+        device_options
     )
-
-    store_type = st.selectbox(
-        "Store Type",
-        [
+    store_options=[
             "Online",
             "Retail",
             "Grocery",
@@ -63,39 +59,77 @@ with st.form("fraud_form"):
             "Pharmacy",
             "Other"
         ]
+    store_type = st.selectbox(
+        "Store Type",  
+        store_options 
     )
 
+    network_quality_options=['Poor', 'Fair', 'Good', 'Excellent']
     network_quality = st.selectbox(
         "Network Quality:",
-        ['Poor', 'Fair', 'Good', 'Excellent']
+        network_quality_options
     )
-
-    velocity_score = st.selectbox(
-        "Network Velocity Score:",
-        [
+    velocity_score_options=  [
             "Very Low",
             "Low",
             "Average",
             "High",
             "Very High"
         ]
+    velocity_score = st.selectbox(
+        "Network Velocity Score:",
+        velocity_score_options
     )
 
     submitted = st.form_submit_button("Send Data")
 if submitted:
+    network_map = {'Poor': 0, 'Fair': 33, 'Good': 66, 'Excellent': 100}
+    velocity_map = {'Very Low': 0.0, 'Low': 2.5, 'Average': 5.0, 'High': 7.5, 'Very High': 10.0}
     question = pd.DataFrame({
-        'transaction_amount': [trans_amount],
-        'hour_of_day': [hour_of_day],
-        'is_weekend': [isweekend],
-        'num_items': [num_items],
-        'customer_age': [age],
-        'prev_transactions': [numb_trans],
-        'distance_from_home': [dist],
-        'device_type': [device],
-        'network_quality': [network_quality],
-        'is_first_transaction': [numb_trans == 0],
-        'store_type': [store_type],
-        'velocity_score': [velocity_score]
+            'transaction_amount': [float(trans_amount)],
+            'hour_of_day': [int(hour_of_day)],
+            'is_weekend': [int(isweekend)],
+            'num_items': [int(num_items)],
+            'customer_age': [float(age)],
+            'prev_transactions': [int(numb_trans)],
+            'distance_from_home': [float(dist)],
+            'device_type': [device],
+            'network_quality': [network_map[network_quality]],
+            'is_first_transaction': [int(numb_trans == 0)],
+            'store_type': [store_type],
+            'velocity_score': [velocity_map[velocity_score]]   
+        })
+    st.write(question)
+    categorical_oh = ['store_type']
+    categorical_ord = ['device_type']
+    numerical_cols = ['transaction_amount', 'customer_age']
+
+    
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ('cat_oh', OneHotEncoder(handle_unknown='ignore'), categorical_oh),
+            ('cat_ord', OrdinalEncoder(categories=device_options), categorical_ord),
+            ('num', MinMaxScaler(), numerical_cols)
+        ],
+        remainder='passthrough' 
+    )
+
+    fitter_df = pd.DataFrame({
+            'transaction_amount': [0,10000],
+            'hour_of_day': [0,23],
+            'is_weekend': [0,1],
+            'num_items': [0,10000],
+            'customer_age': [10,100],
+            'prev_transactions': [0,10000],
+            'distance_from_home': [0,1000000],
+            'device_type': [1,3],
+            'network_quality': [0,100],
+            'is_first_transaction': [0,1],
+            'store_type': [0,1],
+            'velocity_score': [0,10]   
     })
+
+    preprocessor.fit(fitter_df)
+    st.write(preprocessor.transform(question))
 
     st.toast("Sent successfully")

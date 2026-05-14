@@ -2,7 +2,7 @@
 primaryColor = "#ff7235"
 backgroundColor = "#eeeeee"
 secondaryBackgroundColor = "#dbdbdb"
-dataframeHeaderBackgroundColor = "ff00000"
+dataframeHeaderBackgroundColor = "#ff0000"
 textColor = "#000000"
 font = "sans-serif"
 

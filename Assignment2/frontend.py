@@ -79,7 +79,11 @@ if submitted:
 
     preprocessor = ColumnTransformer(
         transformers=[
-            ("cat_oh", OneHotEncoder(categories=[store_options], handle_unknown="ignore"), categorical_oh),
+            (
+                "cat_oh",
+                OneHotEncoder(categories=[store_options], handle_unknown="ignore"),
+                categorical_oh,
+            ),
             ("cat_ord", OrdinalEncoder(categories=[device_options]), categorical_ord),
             ("num", MinMaxScaler(), numerical_cols),
         ],

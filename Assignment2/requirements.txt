@@ -1,0 +1,8 @@
+ipykernel
+kagglehub
+numpy
+pre_commit
+black
+streamlit
+imblearn
+nbstripout

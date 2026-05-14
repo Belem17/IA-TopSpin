@@ -112,4 +112,5 @@ if submitted:
 
     st.toast("Sent successfully")
 else:
-    st.info("Please fill in the form and submit to see the prediction.")
+    with st.container():
+        st.write("Please fill in the form and submit to see the prediction.")

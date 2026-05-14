@@ -1,8 +1,15 @@
 [theme]
-primaryColor = "#ff7235"
-backgroundColor = "#eeeeee"
-secondaryBackgroundColor = "#dbdbdb"
 dataframeHeaderBackgroundColor = "#ff0000"
-textColor = "#000000"
-font = "sans-serif"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
 
+[theme.light]
+primaryColor = "#006838"
+backgroundColor = "#fdfdfd"
+secondaryBackgroundColor = "#f2f2f0"
+textColor = "#2d2d2d"
+
+[theme.dark]
+primaryColor = "#39a271"
+backgroundColor = "#121212"
+secondaryBackgroundColor = "#1e1e1e"
+textColor = "#e0e0e0"

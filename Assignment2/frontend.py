@@ -11,9 +11,17 @@ def local_css(file_name):
 
 local_css("style.css")
 
-with st.sidebar:
-    st.title("Fraud Detection")
+theme = st.context.theme
+if theme == "light":
+    st.set_page_config(page_title="Fraud Detection", page_icon="assets/logo-light.svg")
+    st.logo(
+        "assets/textlogo-light.svg", icon_image="assets/logo-light.svg", size="small"
+    )
+else:
+    st.set_page_config(page_title="Fraud Detection", page_icon="assets/logo-dark.svg")
+    st.logo("assets/textlogo-dark.svg", icon_image="assets/logo-dark.svg", size="small")
 
+with st.sidebar:
     with st.form("fraud_form"):
         trans_amount = st.number_input("Transaction Amount", min_value=1)
 

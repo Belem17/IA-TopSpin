@@ -99,37 +99,22 @@ if submitted:
             'store_type': [store_type],
             'velocity_score': [velocity_map[velocity_score]]   
         })
-    st.write(question)
     categorical_oh = ['store_type']
     categorical_ord = ['device_type']
     numerical_cols = ['transaction_amount', 'customer_age']
-
-    
     preprocessor = ColumnTransformer(
         transformers=[
             ('cat_oh', OneHotEncoder(handle_unknown='ignore'), categorical_oh),
-            ('cat_ord', OrdinalEncoder(categories=device_options), categorical_ord),
-            ('num', MinMaxScaler(), numerical_cols)
+            ('cat_ord', OrdinalEncoder(categories=[device_options]), categorical_ord)
         ],
         remainder='passthrough' 
     )
-
-    fitter_df = pd.DataFrame({
-            'transaction_amount': [0,10000],
-            'hour_of_day': [0,23],
-            'is_weekend': [0,1],
-            'num_items': [0,10000],
-            'customer_age': [10,100],
-            'prev_transactions': [0,10000],
-            'distance_from_home': [0,1000000],
-            'device_type': [1,3],
-            'network_quality': [0,100],
-            'is_first_transaction': [0,1],
-            'store_type': [0,1],
-            'velocity_score': [0,10]   
-    })
-
-    preprocessor.fit(fitter_df)
-    st.write(preprocessor.transform(question))
-
+    transformed = preprocessor.fit_transform(question)
+    columns = preprocessor.get_feature_names_out()
+    df_transformed = pd.DataFrame(
+        transformed,
+        columns=columns
+    )
+    st.write(df_transformed)
     st.toast("Sent successfully")
+    

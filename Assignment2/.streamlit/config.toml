@@ -1,7 +1,8 @@
 [theme]
-primaryColor = "#f19c79"
-backgroundColor = "#f6f4d2"
-secondaryBackgroundColor = "#cbdfbd"
-textColor = "#3e4a36"
+primaryColor = "#ff7235"
+backgroundColor = "#eeeeee"
+secondaryBackgroundColor = "#dbdbdb"
+dataframeHeaderBackgroundColor = "ff00000"
+textColor = "#000000"
 font = "sans-serif"
 

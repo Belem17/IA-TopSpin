@@ -40,7 +40,7 @@ with st.form("fraud_form"):
 
     numb_trans = st.number_input(
         "Number of previous transactions",
-        min_value=1
+        min_value=0
     )
 
     dist = st.number_input(
@@ -51,10 +51,6 @@ with st.form("fraud_form"):
     device = st.selectbox(
         "Device Type:",
         ["Phone", "PC", "Bank", "ATM", "Not known"]
-    )
-
-    is_first_transac = st.checkbox(
-        "Is it the first transaction"
     )
 
     store_type = st.selectbox(
@@ -97,7 +93,7 @@ if submitted:
         'distance_from_home': [dist],
         'device_type': [device],
         'network_quality': [network_quality],
-        'is_first_transaction': [is_first_transac],
+        'is_first_transaction': [numb_trans == 0],
         'store_type': [store_type],
         'velocity_score': [velocity_score]
     })

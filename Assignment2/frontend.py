@@ -1,101 +1,68 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
 
+def local_css(file_name):
+        with open(file_name) as f:
+            st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
 
+local_css("style.css")
 
+with st.sidebar:
+    st.title("Fraud Detection")
 
+    with st.form("fraud_form"):
+        trans_amount = st.number_input("Transaction Amount", min_value=1)
 
+        hour_of_day = st.number_input("Hour of day", min_value=0, max_value=23)
 
-st.header("Fraud Detection")
+        isweekend = st.checkbox("Is weekend?")
 
-st.subheader("Input the necessary info below")
+        num_items = st.number_input("Number of items", min_value=1)
 
-with st.form("fraud_form"):
+        age = st.slider("Age", min_value=10, max_value=100, value=25)
 
-    trans_amount = st.number_input(
-        'Transaction Amount',
-        min_value=1
-    )
+        numb_trans = st.number_input("Number of previous transactions", min_value=0)
 
-    hour_of_day = st.number_input(
-        'Hour of day',
-        min_value=0,
-        max_value=23
-    )
+        dist = st.number_input("Distance from Home", min_value=1)
 
-    isweekend = st.checkbox('Is weekend?')
+        device = st.selectbox(
+            "Device Type:", ["Phone", "PC", "Bank", "ATM", "Not known"]
+        )
 
-    num_items = st.number_input(
-        'Number of items',
-        min_value=1
-    )
+        store_type = st.selectbox(
+            "Store Type",
+            ["Online", "Retail", "Grocery", "Electronics", "Pharmacy", "Other"],
+        )
 
-    age = st.slider(
-        "Age",
-        min_value=10,
-        max_value=100,
-        value=25
-    )
+        network_quality = st.selectbox(
+            "Network Quality:", ["Poor", "Fair", "Good", "Excellent"]
+        )
 
-    numb_trans = st.number_input(
-        "Number of previous transactions",
-        min_value=0
-    )
+        velocity_score = st.selectbox(
+            "Network Velocity Score:",
+            ["Very Low", "Low", "Average", "High", "Very High"],
+        )
 
-    dist = st.number_input(
-        "Distance from Home",
-        min_value=1
-    )
+        submitted = st.form_submit_button("Send Data", use_container_width=True)
 
-    device = st.selectbox(
-        "Device Type:",
-        ["Phone", "PC", "Bank", "ATM", "Not known"]
-    )
-
-    store_type = st.selectbox(
-        "Store Type",
-        [
-            "Online",
-            "Retail",
-            "Grocery",
-            "Electronics",
-            "Pharmacy",
-            "Other"
-        ]
-    )
-
-    network_quality = st.selectbox(
-        "Network Quality:",
-        ['Poor', 'Fair', 'Good', 'Excellent']
-    )
-
-    velocity_score = st.selectbox(
-        "Network Velocity Score:",
-        [
-            "Very Low",
-            "Low",
-            "Average",
-            "High",
-            "Very High"
-        ]
-    )
-
-    submitted = st.form_submit_button("Send Data")
 if submitted:
-    question = pd.DataFrame({
-        'transaction_amount': [trans_amount],
-        'hour_of_day': [hour_of_day],
-        'is_weekend': [isweekend],
-        'num_items': [num_items],
-        'customer_age': [age],
-        'prev_transactions': [numb_trans],
-        'distance_from_home': [dist],
-        'device_type': [device],
-        'network_quality': [network_quality],
-        'is_first_transaction': [numb_trans == 0],
-        'store_type': [store_type],
-        'velocity_score': [velocity_score]
-    })
+    question = pd.DataFrame(
+        {
+            "transaction_amount": [trans_amount],
+            "hour_of_day": [hour_of_day],
+            "is_weekend": [isweekend],
+            "num_items": [num_items],
+            "customer_age": [age],
+            "prev_transactions": [numb_trans],
+            "distance_from_home": [dist],
+            "device_type": [device],
+            "network_quality": [network_quality],
+            "is_first_transaction": [numb_trans == 0],
+            "store_type": [store_type],
+            "velocity_score": [velocity_score],
+        }
+    )
 
     st.toast("Sent successfully")
+else:
+    st.info("Please fill in the form and submit to see the prediction.")

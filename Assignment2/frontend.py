@@ -79,8 +79,8 @@ if submitted:
 
     preprocessor = ColumnTransformer(
         transformers=[
-            ("cat_oh", OneHotEncoder(handle_unknown="ignore"), categorical_oh),
-            ("cat_ord", OrdinalEncoder(categories=device_options), categorical_ord),
+            ("cat_oh", OneHotEncoder(categories=[store_options], handle_unknown="ignore"), categorical_oh),
+            ("cat_ord", OrdinalEncoder(categories=[device_options]), categorical_ord),
             ("num", MinMaxScaler(), numerical_cols),
         ],
         remainder="passthrough",
@@ -95,10 +95,10 @@ if submitted:
             "customer_age": [10, 100],
             "prev_transactions": [0, 10000],
             "distance_from_home": [0, 1000000],
-            "device_type": [1, 3],
+            "device_type": ["Phone", "PC"],
             "network_quality": [0, 100],
             "is_first_transaction": [0, 1],
-            "store_type": [0, 1],
+            "store_type": ["Online", "Retail"],
             "velocity_score": [0, 10],
         }
     )

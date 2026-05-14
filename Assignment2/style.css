@@ -1,0 +1,14 @@
+/* Forms Styling */
+
+[data-testid="stForm"] {
+    border: none;
+    padding: 0;
+}
+
+[data-testid="stSidebarHeader"] {
+    margin: 0;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding: 0;
+}

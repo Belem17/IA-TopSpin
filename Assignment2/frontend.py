@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OrdinalEncoder, OneHotEncoder, MinMaxScaler
-
+import numpy as np
 
 def local_css(file_name):
     with open(file_name) as f:
@@ -41,9 +41,6 @@ with st.sidebar:
         store_options = [
             "Online",
             "Retail",
-            "Grocery",
-            "Electronics",
-            "Pharmacy",
             "Other",
         ]
         store_type = st.selectbox("Store Type", store_options)
@@ -64,6 +61,12 @@ if submitted:
         "High": 7.5,
         "Very High": 10.0,
     }
+    store_map = {
+    "Online": 0,
+    "Retail": 1,
+    "Other": np.nan
+    }
+    store_type = store_map[store_type]
     question = pd.DataFrame(
         {
             "transaction_amount": [float(trans_amount)],
@@ -81,19 +84,11 @@ if submitted:
         }
     )
     st.write(question)
-    categorical_oh = ["store_type"]
     categorical_ord = ["device_type"]
-    numerical_cols = ["transaction_amount", "customer_age"]
 
     preprocessor = ColumnTransformer(
         transformers=[
-            (
-                "cat_oh",
-                OneHotEncoder(categories=[store_options], handle_unknown="ignore"),
-                categorical_oh,
-            ),
             ("cat_ord", OrdinalEncoder(categories=[device_options]), categorical_ord),
-            ("num", MinMaxScaler(), numerical_cols),
         ],
         remainder="passthrough",
     )
@@ -107,16 +102,22 @@ if submitted:
             "customer_age": [10, 100],
             "prev_transactions": [0, 10000],
             "distance_from_home": [0, 1000000],
-            "device_type": ["Phone", "PC"],
+            "device_type": [device_options[0], device_options[-1]],
             "network_quality": [0, 100],
             "is_first_transaction": [0, 1],
-            "store_type": ["Online", "Retail"],
+            "store_type": [store_options[0], store_options[-1]],
             "velocity_score": [0, 10],
         }
     )
 
     preprocessor.fit(fitter_df)
-    st.write(preprocessor.transform(question))
+    transformed=preprocessor.transform(question)
+    transformed_df = pd.DataFrame(
+        transformed,
+    columns=preprocessor.get_feature_names_out()
+    )
+
+    st.write(transformed_df)
 
     st.toast("Sent successfully")
 else:

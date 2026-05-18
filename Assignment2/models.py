@@ -1,19 +1,85 @@
 import joblib
+import numpy as np
 import pandas as pd
 
 regras = joblib.load("imputation_rules.pkl")
 
+MODEL_NAMES = {
+    1: "Gradient Boosting",
+    2: "Hist Gradient Boosting",
+    3: "Linear SVC",
+}
+
+MODEL_FILES = {
+    1: "gradient_boosting_model.pkl",
+    2: "hist_gradient_boosting_model.pkl",
+    3: "linear_svc_model.pkl",
+}
+
+FEATURE_LABELS = {
+    "transaction_amount": "Transaction Amount",
+    "hour_of_day": "Hour of Day",
+    "is_weekend": "Weekend",
+    "num_items": "Number of Items",
+    "customer_age": "Customer Age",
+    "prev_transactions": "Previous Transactions",
+    "distance_from_home": "Distance from Home",
+    "device_type": "Device Type",
+    "network_quality": "Network Quality",
+    "is_first_transaction": "First Transaction",
+    "store_type": "Store Type",
+    "velocity_score": "Velocity Score",
+}
+
+
+def _sigmoid(x):
+    """Logistic sigmoid for converting SVC decision distance to probability."""
+    return 1.0 / (1.0 + np.exp(-x))
+
 
 def prediction(question, number):
-    match number:
-        case 1:
-            model = joblib.load("gradient_boosting_model.pkl")
-        case 2:
-            model = joblib.load("hist_gradient_boosting_model.pkl")
-        case 3:
-            model = joblib.load("linear_svc_model.pkl")
-        case _:
-            return None
+    """Run prediction and return a dict with label, probability, and model metadata."""
+    if number not in MODEL_FILES:
+        return None
 
+    model = joblib.load(MODEL_FILES[number])
     question = question.fillna(regras)
-    return model.predict(question)
+
+    label = int(model.predict(question)[0])
+
+    if hasattr(model, "predict_proba"):
+        proba = model.predict_proba(question)[0]
+        fraud_prob = float(proba[1])
+    elif hasattr(model, "decision_function"):
+        raw = model.decision_function(question)[0]
+        fraud_prob = float(_sigmoid(raw))
+    else:
+        fraud_prob = float(label)
+
+    importances = None
+    importance_type = None
+    last_step_name = model.steps[-1][0]
+    last_step = model.steps[-1][1]
+
+    if hasattr(last_step, "feature_importances_"):
+        importances = last_step.feature_importances_.tolist()
+        importance_type = "importance"
+    elif hasattr(last_step, "coef_"):
+        importances = last_step.coef_[0].tolist()
+        importance_type = "coefficient"
+
+    pipeline_steps = [
+        {"name": name, "type": type(step).__name__} for name, step in model.steps
+    ]
+
+    return {
+        "label": label,
+        "fraud_probability": fraud_prob,
+        "safe_probability": 1.0 - fraud_prob,
+        "model_name": MODEL_NAMES[number],
+        "model_number": number,
+        "importances": importances,
+        "importance_type": importance_type,
+        "feature_names": list(question.columns),
+        "pipeline_steps": pipeline_steps,
+    }

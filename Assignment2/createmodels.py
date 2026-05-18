@@ -54,7 +54,10 @@ scores = cross_val_score(model, data, y, scoring="f1", cv=skf)
 model.fit(data, y)
 joblib.dump(model, "hist_gradient_boosting_model.pkl")
 
-model = make_pipeline(StandardScaler(), LinearSVC(random_state=0, tol=1e-5))
+model = make_pipeline(
+    StandardScaler(),
+    LinearSVC(class_weight="balanced", random_state=0, tol=1e-5, max_iter=5000),
+)
 scores = cross_val_score(model, data, y, scoring="f1", cv=skf)
 model.fit(data, y)
 joblib.dump(model, "linear_svc_model.pkl")

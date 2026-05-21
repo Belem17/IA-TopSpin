@@ -8,12 +8,14 @@ MODEL_NAMES = {
     1: "Gradient Boosting",
     2: "Hist Gradient Boosting",
     3: "Linear SVC",
+    4: "KNeighbors"
 }
 
 MODEL_FILES = {
     1: "gradient_boosting_model.pkl",
     2: "hist_gradient_boosting_model.pkl",
     3: "linear_svc_model.pkl",
+    4:"KNeighbors_model.pkl"
 }
 
 FEATURE_LABELS = {
@@ -58,8 +60,13 @@ def prediction(question, number):
 
     importances = None
     importance_type = None
-    last_step_name = model.steps[-1][0]
-    last_step = model.steps[-1][1]
+    if hasattr(model, 'steps'):
+        last_step_name = model.steps[-1][0]
+        last_step = model.steps[-1][1]
+    else:
+        last_step_name = model.__class__.__name__
+        last_step = model 
+    
 
     if hasattr(last_step, "feature_importances_"):
         importances = last_step.feature_importances_.tolist()
@@ -67,10 +74,13 @@ def prediction(question, number):
     elif hasattr(last_step, "coef_"):
         importances = last_step.coef_[0].tolist()
         importance_type = "coefficient"
+    if hasattr(model, 'steps'):
+        pipeline_steps = [
+            {"name": name, "type": type(step).__name__} for name, step in model.steps
+        ]
+    else:
+        pipeline_steps=[{"name": "classifier", "type": last_step_name}]
 
-    pipeline_steps = [
-        {"name": name, "type": type(step).__name__} for name, step in model.steps
-    ]
 
     return {
         "label": label,

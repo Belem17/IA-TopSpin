@@ -1,6 +1,7 @@
 from sklearn.ensemble import GradientBoostingClassifier, HistGradientBoostingClassifier
 from sklearn.svm import LinearSVC
 from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 import kagglehub
 import os
@@ -61,3 +62,11 @@ model = make_pipeline(
 scores = cross_val_score(model, data, y, scoring="f1", cv=skf)
 model.fit(data, y)
 joblib.dump(model, "linear_svc_model.pkl")
+
+model=make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=3,weights="distance",algorithm="auto")
+)
+scores=cross_val_score(model, data, y, scoring="f1", cv=skf)
+model.fit(data,y)
+joblib.dump(model,"KNeighbors_model.pkl")

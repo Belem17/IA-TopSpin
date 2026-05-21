@@ -70,6 +70,7 @@ with st.sidebar:
             "Gradient Boosting": 1,
             "Hist Gradient Boosting": 2,
             "Linear SVC": 3,
+            "KNeighbors":4  
         }
         selected_model = st.selectbox("Select Model:", list(model_options.keys()))
 
@@ -151,21 +152,25 @@ def render_idle():
                 "Gradient Boosting",
                 "Hist Gradient Boosting",
                 "Linear SVC",
+                "KNeighbors"
             ],
             "Type": [
                 "Tree Ensemble",
                 "Histogram-based Ensemble",
                 "Linear Boundary",
+                "Distance-based (Instance-based)"
             ],
             "Preprocessing": [
                 "StandardScaler",
                 "None (native handling)",
                 "StandardScaler",
+                "StandardScaler"
             ],
             "Probability Support": [
                 "Native (predict_proba)",
                 "Native (predict_proba)",
                 "Sigmoid approximation",
+                "Native"
             ],
         }
     )

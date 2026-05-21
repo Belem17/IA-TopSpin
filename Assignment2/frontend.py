@@ -320,10 +320,7 @@ def render_results(result, question):
             labels = [FEATURE_LABELS.get(f, f) for f in feature_names]
 
             attr_df = pd.DataFrame(
-                {
-                    "Feature": labels,
-                    "Value": importances,
-                }
+                list(zip(labels, importances)), columns=["Feature", "Value"]
             )
             attr_df = attr_df.sort_values("Value", ascending=False)
 

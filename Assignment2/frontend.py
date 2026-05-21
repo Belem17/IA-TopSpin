@@ -40,23 +40,23 @@ local_css("style.css")
 with st.sidebar:
     with st.form("fraud_form"):
         trans_amount = st.number_input("Transaction Amount", min_value=1)
-
-        hour_of_day = st.number_input("Hour of day", min_value=0, max_value=23)
+        hour_of_day_options=["Morning", "Afternoon", "Evening", "Not known"]
+        hour_of_day = st.selcetbox("Hour of day:",hour_of_day_options)
 
         isweekend = st.checkbox("Is weekend?")
 
         num_items = st.number_input("Number of items", min_value=1)
 
-        age = st.slider("Age", min_value=10, max_value=100, value=25)
+        age = st.slider("Age", min_value=18, max_value=80, value=25)
 
         numb_trans = st.number_input("Number of previous transactions", min_value=0)
 
         dist = st.number_input("Distance from Home", min_value=1)
-        device_options = ["Phone", "PC", "Bank", "ATM", "Not known"]
+        device_options = ["Phone", "Desktop", "Tablet", "Not known"]
         device = st.selectbox("Device Type:", device_options)
         store_options = [
             "Online",
-            "Retail",
+            "In-store",
             "Other",
         ]
         store_type = st.selectbox("Store Type", store_options)
@@ -77,6 +77,7 @@ with st.sidebar:
         submitted = st.form_submit_button("Send Data", use_container_width=True)
 
 network_map = {"Poor": 0, "Fair": 33, "Good": 66, "Excellent": 100}
+
 velocity_map = {
     "Very Low": 0.0,
     "Low": 2.5,
@@ -84,21 +85,27 @@ velocity_map = {
     "High": 7.5,
     "Very High": 10.0,
 }
-store_map = {"Online": 0, "Retail": 1, "Other": np.nan}
+store_map = {"Online": 0, "In-store": 1, "Other": np.nan}
 device_map = {
-    "Phone": 0.0,
-    "PC": 1.0,
-    "Bank": 2.0,
-    "ATM": 3.0,
-    "Not known": 4.0,
+    "Phone": 0,
+    "Desktop": 1,
+    "Tablet": 2,
+    "Not known": np.nan,
 }
+hour_of_day_map={
+    "Morning":1, 
+    "Afternoon":2, 
+    "Evening":3,
+    "Not known":np.nan
+}
+
 
 
 def build_input_frame():
     return pd.DataFrame(
         {
             "transaction_amount": [float(trans_amount)],
-            "hour_of_day": [float(hour_of_day)],
+            "hour_of_day": [float(hour_of_day_options[hour_of_day])],
             "is_weekend": [float(isweekend)],
             "num_items": [float(num_items)],
             "customer_age": [float(age)],

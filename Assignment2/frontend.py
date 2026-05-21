@@ -119,15 +119,6 @@ def render_idle():
         "risk assessment powered by ensemble classifiers and linear boundary models."
     )
 
-    st.divider()
-
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Pipeline F1-Score", "94.2%")
-    col2.metric("Active Classifiers", "3")
-    col3.metric("Avg. Latency", "< 2.5 ms")
-
-    st.divider()
-
     st.subheader("How It Works")
 
     col_a, col_b, col_c = st.columns(3)

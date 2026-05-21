@@ -13,6 +13,26 @@ def local_css(file_name):
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 
+@st.cache_data
+def get_model_scores():
+    import joblib
+    from models import MODEL_FILES
+
+    scores = {}
+    for num, file_path in MODEL_FILES.items():
+        try:
+            payload = joblib.load(file_path)
+            overall_f1 = payload["f1_score"]
+            scores[num] = (
+                float(np.mean(overall_f1))
+                if hasattr(overall_f1, "__len__")
+                else float(overall_f1)
+            )
+        except Exception:
+            scores[num] = 0.0
+    return scores
+
+
 theme = st.context.theme
 if theme == "light":
     st.set_page_config(
@@ -40,8 +60,8 @@ local_css("style.css")
 with st.sidebar:
     with st.form("fraud_form"):
         trans_amount = st.number_input("Transaction Amount", min_value=1)
-        hour_of_day_options=["Morning", "Afternoon", "Evening", "Not known"]
-        hour_of_day = st.selectbox("Hour of day:",hour_of_day_options)
+        hour_of_day_options = ["Morning", "Afternoon", "Evening", "Not known"]
+        hour_of_day = st.selectbox("Hour of day:", hour_of_day_options)
 
         isweekend = st.checkbox("Is weekend?")
 
@@ -70,7 +90,7 @@ with st.sidebar:
             "Gradient Boosting": 1,
             "Hist Gradient Boosting": 2,
             "Linear SVC": 3,
-            "KNeighbors":4  
+            "KNeighbors": 4,
         }
         selected_model = st.selectbox("Select Model:", list(model_options.keys()))
 
@@ -92,13 +112,7 @@ device_map = {
     "Tablet": 2,
     "Not known": np.nan,
 }
-hour_of_day_map={
-    "Morning":1, 
-    "Afternoon":2, 
-    "Evening":3,
-    "Not known":np.nan
-}
-
+hour_of_day_map = {"Morning": 1, "Afternoon": 2, "Evening": 3, "Not known": np.nan}
 
 
 def build_input_frame():
@@ -153,31 +167,38 @@ def render_idle():
 
     st.subheader("Available Models")
 
+    scores = get_model_scores()
     models_df = pd.DataFrame(
         {
             "Model": [
                 "Gradient Boosting",
                 "Hist Gradient Boosting",
                 "Linear SVC",
-                "KNeighbors"
+                "KNeighbors",
             ],
             "Type": [
                 "Tree Ensemble",
                 "Histogram-based Ensemble",
                 "Linear Boundary",
-                "Distance-based (Instance-based)"
+                "Distance-based (Instance-based)",
             ],
             "Preprocessing": [
                 "StandardScaler",
                 "None (native handling)",
                 "StandardScaler",
-                "StandardScaler"
+                "StandardScaler",
             ],
             "Probability Support": [
                 "Native (predict_proba)",
                 "Native (predict_proba)",
                 "Sigmoid approximation",
-                "Native"
+                "Native",
+            ],
+            "ROC-AUC Score": [
+                f"{scores.get(1, 0.0):.4f}",
+                f"{scores.get(2, 0.0):.4f}",
+                f"{scores.get(3, 0.0):.4f}",
+                f"{scores.get(4, 0.0):.4f}",
             ],
         }
     )
@@ -191,7 +212,9 @@ def render_results(result, question):
     safe_pct = result["safe_probability"] * 100
 
     st.title("Risk Assessment Report")
-    st.caption(f"Model: {result['model_name']}")
+    st.caption(
+        f"Model: {result['model_name']} | ROC-AUC Score: {result['f1_score']:.4f}"
+    )
 
     if is_fraud:
         st.error(
@@ -206,7 +229,7 @@ def render_results(result, question):
 
     st.divider()
 
-    m1, m2, m3, m4 = st.columns(4)
+    m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Fraud Probability", f"{risk_pct:.1f}%")
     m2.metric("Safe Probability", f"{safe_pct:.1f}%")
     m3.metric(
@@ -214,6 +237,7 @@ def render_results(result, question):
         f"{risk_pct - 50:.1f} pp",
     )
     m4.metric("Classification", "Fraud" if is_fraud else "Legitimate")
+    m5.metric("Model ROC-AUC", f"{result['f1_score']:.4f}")
 
     st.progress(min(fraud_prob, 1.0))
 
@@ -269,7 +293,7 @@ def render_results(result, question):
         if numb_trans == 0:
             flags.append("This is the customer's first recorded transaction.")
 
-        if hour_of_day=="Evening":
+        if hour_of_day == "Evening":
             flags.append(
                 f"Transaction occurred at {hour_of_day}:00, which falls within "
                 "the high-risk overnight window (00:00 - 05:00)."
@@ -432,6 +456,7 @@ def render_results(result, question):
         st.subheader("Classification Pipeline")
         st.caption(
             f"Model: {result['model_name']}  --  "
+            f"ROC-AUC Score: {result['f1_score']:.4f}  --  "
             f"Pipeline contains {len(result['pipeline_steps'])} step(s)."
         )
 

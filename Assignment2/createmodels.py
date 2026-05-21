@@ -3,6 +3,8 @@ from sklearn.svm import LinearSVC
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
+from imblearn.over_sampling import SMOTE
+from imblearn.pipeline import Pipeline
 import kagglehub
 import os
 import pandas as pd
@@ -31,41 +33,45 @@ df = df.fillna(regras)
 data = df.drop("is_fraud", axis=1)
 y = df["is_fraud"]
 skf = StratifiedKFold(n_splits=5)
-model = make_pipeline(
-    StandardScaler(),
-    GradientBoostingClassifier(
+model = Pipeline([
+    ("preprocessor",StandardScaler()),
+    ("smote",SMOTE(random_state=42)),
+    ("classifier",GradientBoostingClassifier(
         n_estimators=100,
         learning_rate=0.1,
         max_depth=3,
         random_state=0,
-    ),
+    ))]
 )
 
 scores = cross_val_score(model, data, y, scoring="f1", cv=skf)
 model.fit(data, y)
 joblib.dump(model, "gradient_boosting_model.pkl")
 
-model = make_pipeline(
-    HistGradientBoostingClassifier(
+model = Pipeline([
+    ("smote",SMOTE(random_state=42)),
+    ("classifier",HistGradientBoostingClassifier(
         learning_rate=0.1, max_depth=3, max_iter=100, random_state=0
-    )
+    ))]
 )
 
 scores = cross_val_score(model, data, y, scoring="f1", cv=skf)
 model.fit(data, y)
 joblib.dump(model, "hist_gradient_boosting_model.pkl")
 
-model = make_pipeline(
-    StandardScaler(),
-    LinearSVC(class_weight="balanced", random_state=0, tol=1e-5, max_iter=5000),
-)
+model = Pipeline([
+    ("preprocessor",StandardScaler()),
+    ("smote",SMOTE(random_state=42)),
+    ("classifier",LinearSVC(class_weight="balanced", random_state=0, tol=1e-5, max_iter=5000))]
+    )
 scores = cross_val_score(model, data, y, scoring="f1", cv=skf)
 model.fit(data, y)
 joblib.dump(model, "linear_svc_model.pkl")
 
-model=make_pipeline(
-    StandardScaler(),
-    KNeighborsClassifier(n_neighbors=3,weights="distance",algorithm="auto")
+model=Pipeline([
+    ("Scaler",StandardScaler()),
+    ("Smote", SMOTE(random_state=42)),
+    ("Classifier",KNeighborsClassifier(n_neighbors=3,weights="distance",algorithm="auto"))]
 )
 scores=cross_val_score(model, data, y, scoring="f1", cv=skf)
 model.fit(data,y)

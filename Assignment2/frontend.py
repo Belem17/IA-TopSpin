@@ -41,7 +41,7 @@ with st.sidebar:
     with st.form("fraud_form"):
         trans_amount = st.number_input("Transaction Amount", min_value=1)
         hour_of_day_options=["Morning", "Afternoon", "Evening", "Not known"]
-        hour_of_day = st.selcetbox("Hour of day:",hour_of_day_options)
+        hour_of_day = st.selectbox("Hour of day:",hour_of_day_options)
 
         isweekend = st.checkbox("Is weekend?")
 
@@ -105,7 +105,7 @@ def build_input_frame():
     return pd.DataFrame(
         {
             "transaction_amount": [float(trans_amount)],
-            "hour_of_day": [float(hour_of_day_options[hour_of_day])],
+            "hour_of_day": [float(hour_of_day_map[hour_of_day])],
             "is_weekend": [float(isweekend)],
             "num_items": [float(num_items)],
             "customer_age": [float(age)],
@@ -269,7 +269,7 @@ def render_results(result, question):
         if numb_trans == 0:
             flags.append("This is the customer's first recorded transaction.")
 
-        if hour_of_day >= 0 and hour_of_day <= 5:
+        if hour_of_day=="Evening":
             flags.append(
                 f"Transaction occurred at {hour_of_day}:00, which falls within "
                 "the high-risk overnight window (00:00 - 05:00)."

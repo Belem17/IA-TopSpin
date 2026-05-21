@@ -44,7 +44,9 @@ def prediction(question, number):
     if number not in MODEL_FILES:
         return None
 
-    model = joblib.load(MODEL_FILES[number])
+    payload = joblib.load(MODEL_FILES[number])
+    model = payload["pipeline"]
+    overall_f1 = payload["f1_score"]
     question = question.fillna(regras)
 
     label = int(model.predict(question)[0])

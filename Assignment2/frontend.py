@@ -260,7 +260,7 @@ def render_results(result, question):
         r1c4.metric("Previous Transactions", f"{numb_trans}")
 
         r2c1, r2c2, r2c3, r2c4 = st.columns(4)
-        r2c1.metric("Hour of Day", f"{hour_of_day}:00")
+        r2c1.metric("Hour of Day", f"{hour_of_day}")
         r2c2.metric("Weekend", "Yes" if isweekend else "No")
         r2c3.metric("Device", device)
         r2c4.metric("Store Type", store_type)
